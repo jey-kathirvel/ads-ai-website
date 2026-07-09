@@ -23,6 +23,11 @@
 
 <link rel="stylesheet" href="assets/css/style.css">
 
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=MuseoModerno:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 </head>
 
 <body>
@@ -35,13 +40,16 @@
 
 <nav class="navbar navbar-expand-lg">
 
-<a class="navbar-brand logo" href="#">
+<a href="https://dev.ads-ai.in/#home"
+   class="navbar-brand logo ads-ai-brand"
+   aria-label="ADS AI Home">
 
-ADS <span>AI</span>
+    <span class="ads-ai-brand__name">ads-ai</span>
+    <span class="ads-ai-brand__tagline">AI Powered Company</span>
 
 </a>
 
-<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+<a class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu" href="#contact">
 
 <span class="navbar-toggler-icon"></span>
 
@@ -89,7 +97,7 @@ ADS <span>AI</span>
 
 </ul>
 
-<a class="btn btn-primary ms-4">
+<a href="https://dev.ads-ai.in/#contact" class="btn btn-primary ms-4">
 
 Book Meeting
 
@@ -104,6 +112,243 @@ Book Meeting
 </header>
 
 <section class="hero" id="home">
+
+<!-- =========================================================
+ADS AI V3 — AI PLAYGROUND
+Decorative interactive intelligence-orb layer
+========================================================= -->
+
+<div
+    class="ads-ai-playground"
+    id="adsAiPlayground"
+    aria-hidden="true"
+>
+
+    <div
+        class="ads-ai-playground__scene"
+        id="adsAiPlaygroundScene"
+    >
+
+            <!-- ADS AI V3 EXTRA PREMIUM COLOR ORBS -->
+
+            <div
+                class="ads-ai-orb ads-ai-orb--vision"
+                data-orb="vision"
+                aria-hidden="true"
+            >
+                <div class="ads-ai-orb__surface"></div>
+                <span class="ads-ai-orb__label">Vision</span>
+            </div>
+
+            <div
+                class="ads-ai-orb ads-ai-orb--agents"
+                data-orb="agents"
+                aria-hidden="true"
+            >
+                <div class="ads-ai-orb__surface"></div>
+                <span class="ads-ai-orb__label">Agents</span>
+            </div>
+
+            <div
+                class="ads-ai-orb ads-ai-orb--api"
+                data-orb="api"
+                aria-hidden="true"
+            >
+                <div class="ads-ai-orb__surface"></div>
+                <span class="ads-ai-orb__label">API</span>
+            </div>
+
+            <div
+                class="ads-ai-orb ads-ai-orb--rag"
+                data-orb="rag"
+                aria-hidden="true"
+            >
+                <div class="ads-ai-orb__surface"></div>
+                <span class="ads-ai-orb__label">RAG</span>
+            </div>
+
+            <div
+                class="ads-ai-orb ads-ai-orb--mobile"
+                data-orb="mobile"
+                aria-hidden="true"
+            >
+                <div class="ads-ai-orb__surface"></div>
+                <span class="ads-ai-orb__label">Mobile</span>
+            </div>
+
+            <div
+                class="ads-ai-orb ads-ai-orb--security"
+                data-orb="security"
+                aria-hidden="true"
+            >
+                <div class="ads-ai-orb__surface"></div>
+                <span class="ads-ai-orb__label">Secure</span>
+            </div>
+
+            <div
+                class="ads-ai-orb ads-ai-orb--growth"
+                data-orb="growth"
+                aria-hidden="true"
+            >
+                <div class="ads-ai-orb__surface"></div>
+                <span class="ads-ai-orb__label">Growth</span>
+            </div>
+
+            <div
+                class="ads-ai-orb ads-ai-orb--neural"
+                data-orb="neural"
+                aria-hidden="true"
+            >
+                <div class="ads-ai-orb__surface"></div>
+                <span class="ads-ai-orb__label">Neural</span>
+            </div>
+
+            <!-- END ADS AI V3 EXTRA PREMIUM COLOR ORBS -->
+
+
+        <!-- Ambient connection canvas -->
+
+        <canvas
+            class="ads-ai-playground__connections"
+            id="adsAiConnections"
+        ></canvas>
+
+        <!-- AI Core Orb -->
+
+        <div
+            class="ads-ai-orb ads-ai-orb--ai"
+            data-orb="ai"
+            data-label="AI"
+            data-size="96"
+            data-speed="1.00"
+        >
+            <span class="ads-ai-orb__halo"></span>
+
+            <span class="ads-ai-orb__surface">
+                <span class="ads-ai-orb__shine"></span>
+                <span class="ads-ai-orb__label">AI</span>
+            </span>
+        </div>
+
+        <!-- ERP Orb -->
+
+        <div
+            class="ads-ai-orb ads-ai-orb--erp"
+            data-orb="erp"
+            data-label="ERP"
+            data-size="78"
+            data-speed="0.86"
+        >
+            <span class="ads-ai-orb__halo"></span>
+
+            <span class="ads-ai-orb__surface">
+                <span class="ads-ai-orb__shine"></span>
+                <span class="ads-ai-orb__label">ERP</span>
+            </span>
+        </div>
+
+        <!-- CRM Orb -->
+
+        <div
+            class="ads-ai-orb ads-ai-orb--crm"
+            data-orb="crm"
+            data-label="CRM"
+            data-size="72"
+            data-speed="0.92"
+        >
+            <span class="ads-ai-orb__halo"></span>
+
+            <span class="ads-ai-orb__surface">
+                <span class="ads-ai-orb__shine"></span>
+                <span class="ads-ai-orb__label">CRM</span>
+            </span>
+        </div>
+
+        <!-- Cloud Orb -->
+
+        <div
+            class="ads-ai-orb ads-ai-orb--cloud"
+            data-orb="cloud"
+            data-label="Cloud"
+            data-size="68"
+            data-speed="0.78"
+        >
+            <span class="ads-ai-orb__halo"></span>
+
+            <span class="ads-ai-orb__surface">
+                <span class="ads-ai-orb__shine"></span>
+                <span class="ads-ai-orb__label">Cloud</span>
+            </span>
+        </div>
+
+        <!-- Automation Orb -->
+
+        <div
+            class="ads-ai-orb ads-ai-orb--automation"
+            data-orb="automation"
+            data-label="Auto"
+            data-size="64"
+            data-speed="1.08"
+        >
+            <span class="ads-ai-orb__halo"></span>
+
+            <span class="ads-ai-orb__surface">
+                <span class="ads-ai-orb__shine"></span>
+                <span class="ads-ai-orb__label">Auto</span>
+            </span>
+        </div>
+
+        <!-- Data Orb -->
+
+        <div
+            class="ads-ai-orb ads-ai-orb--data"
+            data-orb="data"
+            data-label="Data"
+            data-size="58"
+            data-speed="0.96"
+        >
+            <span class="ads-ai-orb__halo"></span>
+
+            <span class="ads-ai-orb__surface">
+                <span class="ads-ai-orb__shine"></span>
+                <span class="ads-ai-orb__label">Data</span>
+            </span>
+        </div>
+
+        <!-- Decorative particles -->
+
+        <span
+            class="ads-ai-particle ads-ai-particle--1"
+        ></span>
+
+        <span
+            class="ads-ai-particle ads-ai-particle--2"
+        ></span>
+
+        <span
+            class="ads-ai-particle ads-ai-particle--3"
+        ></span>
+
+        <span
+            class="ads-ai-particle ads-ai-particle--4"
+        ></span>
+
+        <span
+            class="ads-ai-particle ads-ai-particle--5"
+        ></span>
+
+        <span
+            class="ads-ai-particle ads-ai-particle--6"
+        ></span>
+
+    </div>
+
+</div>
+
+<!-- =========================================================
+END ADS AI V3 — AI PLAYGROUND
+========================================================= -->
+
 
 <div class="container">
 
@@ -141,13 +386,13 @@ Cloud Platforms and Sprint Planning Software for businesses worldwide.
 
 <div class="hero-buttons">
 
-<a class="btn btn-primary btn-lg">
+<a href="https://dev.ads-ai.in/#contact" class="btn btn-primary btn-lg">
 
 Start Your Project
 
 </a>
 
-<a class="btn btn-outline-light btn-lg">
+<a href="https://dev.ads-ai.in/#portfolio" class="btn btn-outline-light btn-lg">
 
 View Portfolio
 
@@ -1306,7 +1551,7 @@ ADS AI is ready to transform your business.
 
 <div class="cta-buttons">
 
-<a href="#contact" class="btn btn-primary btn-lg">
+<a href="https://dev.ads-ai.in/#contact" class="btn btn-primary btn-lg">
 
 Start Your Project
 
@@ -1511,7 +1756,7 @@ placeholder="Describe your project..."></textarea>
 
 Send Enquiry
 
-</button>
+</a>
 
 </form>
 

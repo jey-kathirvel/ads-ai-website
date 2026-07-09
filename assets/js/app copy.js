@@ -1235,3 +1235,1278 @@ window.addEventListener("load",()=>{
     );
 
 });
+
+
+/* ===========================================================
+ADS AI V3 - AI PLAYGROUND BOUNCE PHYSICS
+Lightweight requestAnimationFrame orb engine
+=========================================================== */
+
+(() => {
+
+    "use strict";
+
+    const playground = document.getElementById(
+        "adsAiPlayground"
+    );
+
+    const scene = document.getElementById(
+        "adsAiPlaygroundScene"
+    );
+
+    if (!playground || !scene) {
+        return;
+    }
+
+    const orbElements = Array.from(
+        scene.querySelectorAll(".ads-ai-orb")
+    );
+
+    if (!orbElements.length) {
+        return;
+    }
+
+    const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    );
+
+    const state = {
+        width: 0,
+        height: 0,
+        running: false,
+        frameId: 0,
+        lastTime: 0,
+        resizeTimer: 0
+    };
+
+    const seeds = [
+        { x: 0.78, y: 0.20, vx: 0.62, vy: 0.44 },
+        { x: 0.70, y: 0.66, vx: -0.54, vy: 0.48 },
+        { x: 0.88, y: 0.52, vx: -0.58, vy: -0.46 },
+        { x: 0.59, y: 0.34, vx: 0.48, vy: -0.52 },
+        { x: 0.84, y: 0.78, vx: -0.66, vy: -0.42 },
+        { x: 0.54, y: 0.74, vx: 0.56, vy: 0.38 }
+    ];
+
+    const orbs = orbElements.map((element, index) => {
+
+        const size = Number(
+            element.dataset.size
+        ) || 64;
+
+        const speed = Number(
+            element.dataset.speed
+        ) || 1;
+
+        const seed = seeds[index % seeds.length];
+
+        return {
+            element,
+            size,
+            radius: size / 2,
+            speed,
+            x: 0,
+            y: 0,
+            vx: seed.vx * speed,
+            vy: seed.vy * speed,
+            seedX: seed.x,
+            seedY: seed.y,
+            visible: true
+        };
+    });
+
+    const clamp = (value, min, max) => {
+        return Math.max(
+            min,
+            Math.min(max, value)
+        );
+    };
+
+    const measure = () => {
+
+        const rect = scene.getBoundingClientRect();
+
+        state.width = Math.max(
+            1,
+            rect.width
+        );
+
+        state.height = Math.max(
+            1,
+            rect.height
+        );
+
+        orbs.forEach((orb) => {
+
+            const style = window.getComputedStyle(
+                orb.element
+            );
+
+            orb.visible = (
+                style.display !== "none" &&
+                style.visibility !== "hidden"
+            );
+
+            if (!orb.visible) {
+                return;
+            }
+
+            const renderedWidth = parseFloat(
+                style.width
+            );
+
+            const renderedHeight = parseFloat(
+                style.height
+            );
+
+            const renderedSize = Math.max(
+                renderedWidth || orb.size,
+                renderedHeight || orb.size
+            );
+
+            orb.radius = renderedSize / 2;
+
+            if (!orb.x || !orb.y) {
+
+                orb.x = clamp(
+                    state.width * orb.seedX,
+                    orb.radius,
+                    state.width - orb.radius
+                );
+
+                orb.y = clamp(
+                    state.height * orb.seedY,
+                    orb.radius,
+                    state.height - orb.radius
+                );
+
+            } else {
+
+                orb.x = clamp(
+                    orb.x,
+                    orb.radius,
+                    state.width - orb.radius
+                );
+
+                orb.y = clamp(
+                    orb.y,
+                    orb.radius,
+                    state.height - orb.radius
+                );
+            }
+        });
+    };
+
+    const resolveWalls = (orb) => {
+
+        const minX = orb.radius;
+        const maxX = state.width - orb.radius;
+        const minY = orb.radius;
+        const maxY = state.height - orb.radius;
+
+        if (orb.x <= minX) {
+            orb.x = minX;
+            orb.vx = Math.abs(orb.vx);
+        }
+
+        if (orb.x >= maxX) {
+            orb.x = maxX;
+            orb.vx = -Math.abs(orb.vx);
+        }
+
+        if (orb.y <= minY) {
+            orb.y = minY;
+            orb.vy = Math.abs(orb.vy);
+        }
+
+        if (orb.y >= maxY) {
+            orb.y = maxY;
+            orb.vy = -Math.abs(orb.vy);
+        }
+    };
+
+    const resolveCollision = (a, b) => {
+
+        if (!a.visible || !b.visible) {
+            return;
+        }
+
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+
+        const minDistance = (
+            a.radius +
+            b.radius
+        );
+
+        const distanceSquared = (
+            dx * dx +
+            dy * dy
+        );
+
+        if (
+            distanceSquared <= 0 ||
+            distanceSquared >= minDistance * minDistance
+        ) {
+            return;
+        }
+
+        const distance = Math.sqrt(
+            distanceSquared
+        );
+
+        const nx = dx / distance;
+        const ny = dy / distance;
+
+        const overlap = (
+            minDistance -
+            distance
+        );
+
+        a.x -= nx * overlap * 0.5;
+        a.y -= ny * overlap * 0.5;
+
+        b.x += nx * overlap * 0.5;
+        b.y += ny * overlap * 0.5;
+
+        const relativeVx = b.vx - a.vx;
+        const relativeVy = b.vy - a.vy;
+
+        const velocityAlongNormal = (
+            relativeVx * nx +
+            relativeVy * ny
+        );
+
+        if (velocityAlongNormal > 0) {
+            return;
+        }
+
+        const restitution = 0.92;
+
+        const impulse = (
+            -(1 + restitution) *
+            velocityAlongNormal /
+            2
+        );
+
+        const impulseX = impulse * nx;
+        const impulseY = impulse * ny;
+
+        a.vx -= impulseX;
+        a.vy -= impulseY;
+
+        b.vx += impulseX;
+        b.vy += impulseY;
+    };
+
+    const render = () => {
+
+        orbs.forEach((orb) => {
+
+            if (!orb.visible) {
+                return;
+            }
+
+            orb.element.style.left = "0px";
+            orb.element.style.top = "0px";
+
+            orb.element.style.transform = (
+                `translate3d(` +
+                `${orb.x - orb.radius}px,` +
+                `${orb.y - orb.radius}px,` +
+                `0)`
+            );
+        });
+    };
+
+    const update = (delta) => {
+
+        const motionScale = 46;
+
+        orbs.forEach((orb) => {
+
+            if (!orb.visible) {
+                return;
+            }
+
+            orb.x += (
+                orb.vx *
+                motionScale *
+                delta
+            );
+
+            orb.y += (
+                orb.vy *
+                motionScale *
+                delta
+            );
+
+            resolveWalls(orb);
+        });
+
+        for (
+            let i = 0;
+            i < orbs.length;
+            i += 1
+        ) {
+            for (
+                let j = i + 1;
+                j < orbs.length;
+                j += 1
+            ) {
+                resolveCollision(
+                    orbs[i],
+                    orbs[j]
+                );
+            }
+        }
+    };
+
+    const tick = (time) => {
+
+        if (!state.running) {
+            return;
+        }
+
+        if (!state.lastTime) {
+            state.lastTime = time;
+        }
+
+        const delta = Math.min(
+            0.034,
+            Math.max(
+                0,
+                (time - state.lastTime) / 1000
+            )
+        );
+
+        state.lastTime = time;
+
+        update(delta);
+        render();
+
+        state.frameId = window.requestAnimationFrame(
+            tick
+        );
+    };
+
+    const start = () => {
+
+        if (
+            state.running ||
+            reduceMotion.matches ||
+            document.hidden
+        ) {
+            return;
+        }
+
+        measure();
+        render();
+
+        state.running = true;
+        state.lastTime = 0;
+
+        state.frameId = window.requestAnimationFrame(
+            tick
+        );
+    };
+
+    const stop = () => {
+
+        state.running = false;
+        state.lastTime = 0;
+
+        if (state.frameId) {
+            window.cancelAnimationFrame(
+                state.frameId
+            );
+
+            state.frameId = 0;
+        }
+    };
+
+    const handleResize = () => {
+
+        window.clearTimeout(
+            state.resizeTimer
+        );
+
+        state.resizeTimer = window.setTimeout(
+            () => {
+                measure();
+                render();
+            },
+            120
+        );
+    };
+
+    const handleVisibility = () => {
+
+        if (document.hidden) {
+            stop();
+        } else {
+            start();
+        }
+    };
+
+    const handleMotionPreference = () => {
+
+        if (reduceMotion.matches) {
+            stop();
+            measure();
+            render();
+        } else {
+            start();
+        }
+    };
+
+    window.addEventListener(
+        "resize",
+        handleResize,
+        { passive: true }
+    );
+
+    document.addEventListener(
+        "visibilitychange",
+        handleVisibility
+    );
+
+    if (
+        typeof reduceMotion.addEventListener ===
+        "function"
+    ) {
+        reduceMotion.addEventListener(
+            "change",
+            handleMotionPreference
+        );
+    } else if (
+        typeof reduceMotion.addListener ===
+        "function"
+    ) {
+        reduceMotion.addListener(
+            handleMotionPreference
+        );
+    }
+
+    measure();
+    render();
+    start();
+
+})();
+
+/* ===========================================================
+END ADS AI V3 - AI PLAYGROUND BOUNCE PHYSICS
+=========================================================== */
+
+/* ===========================================================
+ADS AI V3 - AI PLAYGROUND MOUSE AND GLOW CONNECTIONS
+Pointer attraction + dynamic canvas network
+=========================================================== */
+
+(() => {
+
+    "use strict";
+
+    const playground = document.getElementById(
+        "adsAiPlayground"
+    );
+
+    const scene = document.getElementById(
+        "adsAiPlaygroundScene"
+    );
+
+    const canvas = document.getElementById(
+        "adsAiConnections"
+    );
+
+    if (!playground || !scene || !canvas) {
+        return;
+    }
+
+    const context = canvas.getContext(
+        "2d",
+        {
+            alpha: true
+        }
+    );
+
+    if (!context) {
+        return;
+    }
+
+    const orbElements = Array.from(
+        scene.querySelectorAll(".ads-ai-orb")
+    );
+
+    if (!orbElements.length) {
+        return;
+    }
+
+    const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    );
+
+    const finePointer = window.matchMedia(
+        "(hover: hover) and (pointer: fine)"
+    );
+
+    const state = {
+        width: 0,
+        height: 0,
+        dpr: 1,
+        running: false,
+        frameId: 0,
+        resizeTimer: 0,
+        pointer: {
+            x: 0,
+            y: 0,
+            active: false
+        }
+    };
+
+    const clamp = (value, min, max) => {
+        return Math.max(
+            min,
+            Math.min(max, value)
+        );
+    };
+
+    const getOrbCenter = (element) => {
+
+        const sceneRect = scene.getBoundingClientRect();
+        const orbRect = element.getBoundingClientRect();
+
+        return {
+            x:
+                orbRect.left -
+                sceneRect.left +
+                orbRect.width / 2,
+
+            y:
+                orbRect.top -
+                sceneRect.top +
+                orbRect.height / 2,
+
+            radius:
+                Math.max(
+                    orbRect.width,
+                    orbRect.height
+                ) / 2,
+
+            visible:
+                orbRect.width > 0 &&
+                orbRect.height > 0
+        };
+    };
+
+    const resizeCanvas = () => {
+
+        const rect = scene.getBoundingClientRect();
+
+        state.width = Math.max(
+            1,
+            rect.width
+        );
+
+        state.height = Math.max(
+            1,
+            rect.height
+        );
+
+        state.dpr = clamp(
+            window.devicePixelRatio || 1,
+            1,
+            2
+        );
+
+        canvas.width = Math.round(
+            state.width * state.dpr
+        );
+
+        canvas.height = Math.round(
+            state.height * state.dpr
+        );
+
+        canvas.style.width = (
+            state.width + "px"
+        );
+
+        canvas.style.height = (
+            state.height + "px"
+        );
+
+        context.setTransform(
+            state.dpr,
+            0,
+            0,
+            state.dpr,
+            0,
+            0
+        );
+    };
+
+    const drawLine = (
+        ax,
+        ay,
+        bx,
+        by,
+        alpha,
+        width
+    ) => {
+
+        const gradient = context.createLinearGradient(
+            ax,
+            ay,
+            bx,
+            by
+        );
+
+        gradient.addColorStop(
+            0,
+            `rgba(79,124,255,${alpha})`
+        );
+
+        gradient.addColorStop(
+            0.5,
+            `rgba(6,182,212,${alpha * 0.92})`
+        );
+
+        gradient.addColorStop(
+            1,
+            `rgba(236,72,153,${alpha * 0.78})`
+        );
+
+        context.beginPath();
+
+        context.moveTo(
+            ax,
+            ay
+        );
+
+        context.lineTo(
+            bx,
+            by
+        );
+
+        context.strokeStyle = gradient;
+
+        context.lineWidth = width;
+
+        context.stroke();
+    };
+
+    const drawOrbConnections = (centers) => {
+
+        const threshold = Math.min(
+            250,
+            Math.max(
+                150,
+                state.width * 0.22
+            )
+        );
+
+        for (
+            let i = 0;
+            i < centers.length;
+            i += 1
+        ) {
+            for (
+                let j = i + 1;
+                j < centers.length;
+                j += 1
+            ) {
+
+                const a = centers[i];
+                const b = centers[j];
+
+                if (!a.visible || !b.visible) {
+                    continue;
+                }
+
+                const dx = b.x - a.x;
+                const dy = b.y - a.y;
+
+                const distance = Math.hypot(
+                    dx,
+                    dy
+                );
+
+                if (distance >= threshold) {
+                    continue;
+                }
+
+                const strength = (
+                    1 -
+                    distance / threshold
+                );
+
+                const alpha = (
+                    0.08 +
+                    strength * 0.28
+                );
+
+                drawLine(
+                    a.x,
+                    a.y,
+                    b.x,
+                    b.y,
+                    alpha,
+                    0.7 + strength * 1.1
+                );
+            }
+        }
+    };
+
+    const drawPointerConnections = (centers) => {
+
+        if (
+            !state.pointer.active ||
+            !finePointer.matches
+        ) {
+            return;
+        }
+
+        const threshold = 210;
+
+        centers.forEach((orb) => {
+
+            if (!orb.visible) {
+                return;
+            }
+
+            const dx = (
+                state.pointer.x -
+                orb.x
+            );
+
+            const dy = (
+                state.pointer.y -
+                orb.y
+            );
+
+            const distance = Math.hypot(
+                dx,
+                dy
+            );
+
+            if (distance >= threshold) {
+                return;
+            }
+
+            const strength = (
+                1 -
+                distance / threshold
+            );
+
+            drawLine(
+                orb.x,
+                orb.y,
+                state.pointer.x,
+                state.pointer.y,
+                0.08 + strength * 0.32,
+                0.8 + strength * 1.25
+            );
+        });
+    };
+
+    const applyPointerReaction = (centers) => {
+
+        if (
+            !state.pointer.active ||
+            !finePointer.matches
+        ) {
+            orbElements.forEach((element) => {
+                element.style.setProperty(
+                    "--ads-pointer-x",
+                    "0px"
+                );
+
+                element.style.setProperty(
+                    "--ads-pointer-y",
+                    "0px"
+                );
+            });
+
+            return;
+        }
+
+        const radius = 230;
+
+        centers.forEach((orb, index) => {
+
+            const element = orbElements[index];
+
+            if (!orb.visible) {
+                return;
+            }
+
+            const dx = (
+                orb.x -
+                state.pointer.x
+            );
+
+            const dy = (
+                orb.y -
+                state.pointer.y
+            );
+
+            const distance = Math.max(
+                1,
+                Math.hypot(dx, dy)
+            );
+
+            if (distance >= radius) {
+
+                element.style.setProperty(
+                    "--ads-pointer-x",
+                    "0px"
+                );
+
+                element.style.setProperty(
+                    "--ads-pointer-y",
+                    "0px"
+                );
+
+                return;
+            }
+
+            const strength = (
+                1 -
+                distance / radius
+            );
+
+            const push = (
+                10 * strength
+            );
+
+            element.style.setProperty(
+                "--ads-pointer-x",
+                `${(dx / distance) * push}px`
+            );
+
+            element.style.setProperty(
+                "--ads-pointer-y",
+                `${(dy / distance) * push}px`
+            );
+        });
+    };
+
+    const render = () => {
+
+        context.clearRect(
+            0,
+            0,
+            state.width,
+            state.height
+        );
+
+        const centers = orbElements.map(
+            getOrbCenter
+        );
+
+        drawOrbConnections(
+            centers
+        );
+
+        drawPointerConnections(
+            centers
+        );
+
+        applyPointerReaction(
+            centers
+        );
+    };
+
+    const tick = () => {
+
+        if (!state.running) {
+            return;
+        }
+
+        render();
+
+        state.frameId = window.requestAnimationFrame(
+            tick
+        );
+    };
+
+    const start = () => {
+
+        if (
+            state.running ||
+            document.hidden ||
+            reduceMotion.matches
+        ) {
+            return;
+        }
+
+        resizeCanvas();
+
+        state.running = true;
+
+        state.frameId = window.requestAnimationFrame(
+            tick
+        );
+    };
+
+    const stop = () => {
+
+        state.running = false;
+
+        if (state.frameId) {
+
+            window.cancelAnimationFrame(
+                state.frameId
+            );
+
+            state.frameId = 0;
+        }
+
+        context.clearRect(
+            0,
+            0,
+            state.width,
+            state.height
+        );
+    };
+
+    const updatePointer = (event) => {
+
+        if (!finePointer.matches) {
+            return;
+        }
+
+        const rect = scene.getBoundingClientRect();
+
+        state.pointer.x = (
+            event.clientX -
+            rect.left
+        );
+
+        state.pointer.y = (
+            event.clientY -
+            rect.top
+        );
+
+        state.pointer.active = (
+            state.pointer.x >= 0 &&
+            state.pointer.x <= rect.width &&
+            state.pointer.y >= 0 &&
+            state.pointer.y <= rect.height
+        );
+    };
+
+    const clearPointer = () => {
+
+        state.pointer.active = false;
+    };
+
+    const handleResize = () => {
+
+        window.clearTimeout(
+            state.resizeTimer
+        );
+
+        state.resizeTimer = window.setTimeout(
+            () => {
+                resizeCanvas();
+                render();
+            },
+            120
+        );
+    };
+
+    const handleVisibility = () => {
+
+        if (document.hidden) {
+            stop();
+        } else {
+            start();
+        }
+    };
+
+    const handleMotionPreference = () => {
+
+        if (reduceMotion.matches) {
+            stop();
+        } else {
+            start();
+        }
+    };
+
+    window.addEventListener(
+        "pointermove",
+        updatePointer,
+        {
+            passive: true
+        }
+    );
+
+    window.addEventListener(
+        "blur",
+        clearPointer
+    );
+
+    scene.addEventListener(
+        "pointerleave",
+        clearPointer
+    );
+
+    window.addEventListener(
+        "resize",
+        handleResize,
+        {
+            passive: true
+        }
+    );
+
+    document.addEventListener(
+        "visibilitychange",
+        handleVisibility
+    );
+
+    if (
+        typeof reduceMotion.addEventListener ===
+        "function"
+    ) {
+        reduceMotion.addEventListener(
+            "change",
+            handleMotionPreference
+        );
+    }
+
+    resizeCanvas();
+    start();
+
+})();
+
+/* ===========================================================
+END ADS AI V3 - AI PLAYGROUND MOUSE AND GLOW CONNECTIONS
+=========================================================== */
+
+/* ===========================================================
+ADS AI V3 - ORB 5 SECOND BLAST LIFECYCLE JS
+=========================================================== */
+
+(() => {
+
+    "use strict";
+
+    const initAdsAiOrbBlastLifecycle = () => {
+
+        const playground =
+            document.getElementById("adsAiPlayground");
+
+        if (!playground) {
+            return;
+        }
+
+        /*
+         * Prevent duplicate timers if another initialization
+         * path invokes this function again.
+         */
+        if (playground.dataset.blastLifecycleReady === "1") {
+            return;
+        }
+
+        playground.dataset.blastLifecycleReady = "1";
+
+        /*
+         * Always begin each fresh page load visible.
+         */
+        playground.classList.remove(
+            "ads-ai-playground--blast",
+            "ads-ai-playground--vanished"
+        );
+
+        /*
+         * Five seconds of visible playground motion.
+         */
+        window.setTimeout(() => {
+
+            if (!playground.isConnected) {
+                return;
+            }
+
+            playground.classList.add(
+                "ads-ai-playground--blast"
+            );
+
+            /*
+             * Wait for staggered blast animation to finish,
+             * then remove the complete playground visually.
+             */
+            window.setTimeout(() => {
+
+                if (!playground.isConnected) {
+                    return;
+                }
+
+                playground.classList.add(
+                    "ads-ai-playground--vanished"
+                );
+
+            }, 1100);
+
+        }, 5000);
+
+    };
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            initAdsAiOrbBlastLifecycle,
+            { once:true }
+        );
+
+    } else {
+
+        initAdsAiOrbBlastLifecycle();
+
+    }
+
+})();
+
+/* ===========================================================
+END ADS AI V3 - ORB 5 SECOND BLAST LIFECYCLE JS
+=========================================================== */
+
+/* ===========================================================
+ADS AI V3 - EXACT 5 SECOND VISIBILITY LOCK JS
+=========================================================== */
+
+(() => {
+
+    "use strict";
+
+    const startExactOrbLifecycle = () => {
+
+        const playground =
+            document.getElementById("adsAiPlayground");
+
+        if (!playground) {
+            return;
+        }
+
+        /*
+         * Remove any state left by competing code
+         * during this page initialization.
+         */
+        playground.classList.remove(
+            "ads-ai-playground--blast",
+            "ads-ai-playground--vanished"
+        );
+
+        /*
+         * Unique lifecycle token.
+         */
+        const token =
+            String(Date.now());
+
+        playground.dataset.exactLifecycleToken =
+            token;
+
+        /*
+         * Continuously protect initial visible state
+         * for the complete five-second play window.
+         */
+        const visibilityGuard =
+            window.setInterval(() => {
+
+                if (!playground.isConnected) {
+
+                    window.clearInterval(
+                        visibilityGuard
+                    );
+
+                    return;
+                }
+
+                if (
+                    playground.dataset.exactLifecycleToken
+                    !== token
+                ) {
+
+                    window.clearInterval(
+                        visibilityGuard
+                    );
+
+                    return;
+                }
+
+                playground.classList.remove(
+                    "ads-ai-playground--blast",
+                    "ads-ai-playground--vanished"
+                );
+
+            }, 100);
+
+        /*
+         * EXACTLY after five seconds:
+         * stop guard and start blast.
+         */
+        window.setTimeout(() => {
+
+            window.clearInterval(
+                visibilityGuard
+            );
+
+            if (!playground.isConnected) {
+                return;
+            }
+
+            if (
+                playground.dataset.exactLifecycleToken
+                !== token
+            ) {
+                return;
+            }
+
+            playground.classList.remove(
+                "ads-ai-playground--vanished"
+            );
+
+            playground.classList.add(
+                "ads-ai-playground--blast"
+            );
+
+            /*
+             * After blast animation:
+             * vanish completely.
+             */
+            window.setTimeout(() => {
+
+                if (!playground.isConnected) {
+                    return;
+                }
+
+                playground.classList.add(
+                    "ads-ai-playground--vanished"
+                );
+
+            }, 850);
+
+        }, 5000);
+
+    };
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            startExactOrbLifecycle,
+            { once:true }
+        );
+
+    } else {
+
+        startExactOrbLifecycle();
+
+    }
+
+})();
+
+/* ===========================================================
+END ADS AI V3 - EXACT 5 SECOND VISIBILITY LOCK JS
+=========================================================== */

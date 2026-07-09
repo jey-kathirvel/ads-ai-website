@@ -23,6 +23,11 @@
 
 <link rel="stylesheet" href="assets/css/style.css">
 
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=MuseoModerno:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 </head>
 
 <body>
@@ -35,13 +40,16 @@
 
 <nav class="navbar navbar-expand-lg">
 
-<a class="navbar-brand logo" href="#">
+<a href="https://dev.ads-ai.in/#home"
+   class="navbar-brand logo ads-ai-brand"
+   aria-label="ADS AI Home">
 
-ADS <span>AI</span>
+    <span class="ads-ai-brand__name">ads-ai</span>
+    <span class="ads-ai-brand__tagline">AI Powered Company</span>
 
 </a>
 
-<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation">
 
 <span class="navbar-toggler-icon"></span>
 
@@ -53,43 +61,43 @@ ADS <span>AI</span>
 
 <li class="nav-item">
 
-<a class="nav-link" href="#home">Home</a>
+<a class="nav-link" href="#home"><span class="ads-ai-nav-icon ads-ai-nav-icon--violet" aria-hidden="true"><i class="fa-solid fa-house"></i></span><span class="ads-ai-nav-label">Home</span></a>
 
 </li>
 
 <li class="nav-item">
 
-<a class="nav-link" href="#services">Services</a>
+<a class="nav-link" href="#services"><span class="ads-ai-nav-icon ads-ai-nav-icon--cyan" aria-hidden="true"><i class="fa-solid fa-wand-magic-sparkles"></i></span><span class="ads-ai-nav-label">Services</span></a>
 
 </li>
 
 <li class="nav-item">
 
-<a class="nav-link" href="#products">Products</a>
+<a class="nav-link" href="#products"><span class="ads-ai-nav-icon ads-ai-nav-icon--blue" aria-hidden="true"><i class="fa-solid fa-cubes"></i></span><span class="ads-ai-nav-label">Products</span></a>
 
 </li>
 
 <li class="nav-item">
 
-<a class="nav-link" href="#technology">Technology</a>
+<a class="nav-link" href="#technology"><span class="ads-ai-nav-icon ads-ai-nav-icon--green" aria-hidden="true"><i class="fa-solid fa-microchip"></i></span><span class="ads-ai-nav-label">Technology</span></a>
 
 </li>
 
 <li class="nav-item">
 
-<a class="nav-link" href="#portfolio">Portfolio</a>
+<a class="nav-link" href="#portfolio"><span class="ads-ai-nav-icon ads-ai-nav-icon--pink" aria-hidden="true"><i class="fa-solid fa-briefcase"></i></span><span class="ads-ai-nav-label">Portfolio</span></a>
 
 </li>
 
 <li class="nav-item">
 
-<a class="nav-link" href="#contact">Contact</a>
+<a class="nav-link" href="#contact"><span class="ads-ai-nav-icon ads-ai-nav-icon--amber" aria-hidden="true"><i class="fa-solid fa-paper-plane"></i></span><span class="ads-ai-nav-label">Contact</span></a>
 
 </li>
 
 </ul>
 
-<a class="btn btn-primary ms-4">
+<a href="https://dev.ads-ai.in/#contact" class="btn btn-primary ms-4">
 
 Book Meeting
 
@@ -104,6 +112,243 @@ Book Meeting
 </header>
 
 <section class="hero" id="home">
+
+<!-- =========================================================
+ADS AI V3 — AI PLAYGROUND
+Decorative interactive intelligence-orb layer
+========================================================= -->
+
+<div
+    class="ads-ai-playground"
+    id="adsAiPlayground"
+    aria-hidden="true"
+>
+
+    <div
+        class="ads-ai-playground__scene"
+        id="adsAiPlaygroundScene"
+    >
+
+            <!-- ADS AI V3 EXTRA PREMIUM COLOR ORBS -->
+
+            <div
+                class="ads-ai-orb ads-ai-orb--vision"
+                data-orb="vision"
+                aria-hidden="true"
+            >
+                <div class="ads-ai-orb__surface"></div>
+                <span class="ads-ai-orb__label">Vision</span>
+            </div>
+
+            <div
+                class="ads-ai-orb ads-ai-orb--agents"
+                data-orb="agents"
+                aria-hidden="true"
+            >
+                <div class="ads-ai-orb__surface"></div>
+                <span class="ads-ai-orb__label">Agents</span>
+            </div>
+
+            <div
+                class="ads-ai-orb ads-ai-orb--api"
+                data-orb="api"
+                aria-hidden="true"
+            >
+                <div class="ads-ai-orb__surface"></div>
+                <span class="ads-ai-orb__label">API</span>
+            </div>
+
+            <div
+                class="ads-ai-orb ads-ai-orb--rag"
+                data-orb="rag"
+                aria-hidden="true"
+            >
+                <div class="ads-ai-orb__surface"></div>
+                <span class="ads-ai-orb__label">RAG</span>
+            </div>
+
+            <div
+                class="ads-ai-orb ads-ai-orb--mobile"
+                data-orb="mobile"
+                aria-hidden="true"
+            >
+                <div class="ads-ai-orb__surface"></div>
+                <span class="ads-ai-orb__label">Mobile</span>
+            </div>
+
+            <div
+                class="ads-ai-orb ads-ai-orb--security"
+                data-orb="security"
+                aria-hidden="true"
+            >
+                <div class="ads-ai-orb__surface"></div>
+                <span class="ads-ai-orb__label">Secure</span>
+            </div>
+
+            <div
+                class="ads-ai-orb ads-ai-orb--growth"
+                data-orb="growth"
+                aria-hidden="true"
+            >
+                <div class="ads-ai-orb__surface"></div>
+                <span class="ads-ai-orb__label">Growth</span>
+            </div>
+
+            <div
+                class="ads-ai-orb ads-ai-orb--neural"
+                data-orb="neural"
+                aria-hidden="true"
+            >
+                <div class="ads-ai-orb__surface"></div>
+                <span class="ads-ai-orb__label">Neural</span>
+            </div>
+
+            <!-- END ADS AI V3 EXTRA PREMIUM COLOR ORBS -->
+
+
+        <!-- Ambient connection canvas -->
+
+        <canvas
+            class="ads-ai-playground__connections"
+            id="adsAiConnections"
+        ></canvas>
+
+        <!-- AI Core Orb -->
+
+        <div
+            class="ads-ai-orb ads-ai-orb--ai"
+            data-orb="ai"
+            data-label="AI"
+            data-size="96"
+            data-speed="1.00"
+        >
+            <span class="ads-ai-orb__halo"></span>
+
+            <span class="ads-ai-orb__surface">
+                <span class="ads-ai-orb__shine"></span>
+                <span class="ads-ai-orb__label">AI</span>
+            </span>
+        </div>
+
+        <!-- ERP Orb -->
+
+        <div
+            class="ads-ai-orb ads-ai-orb--erp"
+            data-orb="erp"
+            data-label="ERP"
+            data-size="78"
+            data-speed="0.86"
+        >
+            <span class="ads-ai-orb__halo"></span>
+
+            <span class="ads-ai-orb__surface">
+                <span class="ads-ai-orb__shine"></span>
+                <span class="ads-ai-orb__label">ERP</span>
+            </span>
+        </div>
+
+        <!-- CRM Orb -->
+
+        <div
+            class="ads-ai-orb ads-ai-orb--crm"
+            data-orb="crm"
+            data-label="CRM"
+            data-size="72"
+            data-speed="0.92"
+        >
+            <span class="ads-ai-orb__halo"></span>
+
+            <span class="ads-ai-orb__surface">
+                <span class="ads-ai-orb__shine"></span>
+                <span class="ads-ai-orb__label">CRM</span>
+            </span>
+        </div>
+
+        <!-- Cloud Orb -->
+
+        <div
+            class="ads-ai-orb ads-ai-orb--cloud"
+            data-orb="cloud"
+            data-label="Cloud"
+            data-size="68"
+            data-speed="0.78"
+        >
+            <span class="ads-ai-orb__halo"></span>
+
+            <span class="ads-ai-orb__surface">
+                <span class="ads-ai-orb__shine"></span>
+                <span class="ads-ai-orb__label">Cloud</span>
+            </span>
+        </div>
+
+        <!-- Automation Orb -->
+
+        <div
+            class="ads-ai-orb ads-ai-orb--automation"
+            data-orb="automation"
+            data-label="Auto"
+            data-size="64"
+            data-speed="1.08"
+        >
+            <span class="ads-ai-orb__halo"></span>
+
+            <span class="ads-ai-orb__surface">
+                <span class="ads-ai-orb__shine"></span>
+                <span class="ads-ai-orb__label">Auto</span>
+            </span>
+        </div>
+
+        <!-- Data Orb -->
+
+        <div
+            class="ads-ai-orb ads-ai-orb--data"
+            data-orb="data"
+            data-label="Data"
+            data-size="58"
+            data-speed="0.96"
+        >
+            <span class="ads-ai-orb__halo"></span>
+
+            <span class="ads-ai-orb__surface">
+                <span class="ads-ai-orb__shine"></span>
+                <span class="ads-ai-orb__label">Data</span>
+            </span>
+        </div>
+
+        <!-- Decorative particles -->
+
+        <span
+            class="ads-ai-particle ads-ai-particle--1"
+        ></span>
+
+        <span
+            class="ads-ai-particle ads-ai-particle--2"
+        ></span>
+
+        <span
+            class="ads-ai-particle ads-ai-particle--3"
+        ></span>
+
+        <span
+            class="ads-ai-particle ads-ai-particle--4"
+        ></span>
+
+        <span
+            class="ads-ai-particle ads-ai-particle--5"
+        ></span>
+
+        <span
+            class="ads-ai-particle ads-ai-particle--6"
+        ></span>
+
+    </div>
+
+</div>
+
+<!-- =========================================================
+END ADS AI V3 — AI PLAYGROUND
+========================================================= -->
+
 
 <div class="container">
 
@@ -141,13 +386,13 @@ Cloud Platforms and Sprint Planning Software for businesses worldwide.
 
 <div class="hero-buttons">
 
-<a class="btn btn-primary btn-lg">
+<a href="https://dev.ads-ai.in/#contact" class="btn btn-primary btn-lg">
 
 Start Your Project
 
 </a>
 
-<a class="btn btn-outline-light btn-lg">
+<a href="https://dev.ads-ai.in/#portfolio" class="btn btn-outline-light btn-lg">
 
 View Portfolio
 
@@ -1160,6 +1405,11 @@ PORTFOLIO
 
 <div class="portfolio-card">
 
+
+<div class="ads-project-icon ads-project-icon--violet" aria-hidden="true">
+    <i class="fa-solid fa-list-check"></i>
+</div>
+
 <h3>SprintIQ</h3>
 
 <p>
@@ -1176,6 +1426,11 @@ Platform for Agile Teams.
 <div class="col-lg-4">
 
 <div class="portfolio-card">
+
+
+<div class="ads-project-icon ads-project-icon--cyan" aria-hidden="true">
+    <i class="fa-solid fa-hotel"></i>
+</div>
 
 <h3>HotelFlow AI</h3>
 
@@ -1197,6 +1452,11 @@ Guest Management.
 
 <div class="portfolio-card">
 
+
+<div class="ads-project-icon ads-project-icon--blue" aria-hidden="true">
+    <i class="fa-solid fa-cubes"></i>
+</div>
+
 <h3>Enterprise ERP</h3>
 
 <p>
@@ -1217,6 +1477,11 @@ CRM and Purchasing.
 
 <div class="portfolio-card">
 
+
+<div class="ads-project-icon ads-project-icon--green" aria-hidden="true">
+    <i class="fa-solid fa-users"></i>
+</div>
+
 <h3>ADS CRM</h3>
 
 <p>
@@ -1235,6 +1500,11 @@ and Customer Success.
 
 <div class="portfolio-card">
 
+
+<div class="ads-project-icon ads-project-icon--pink" aria-hidden="true">
+    <i class="fa-solid fa-wallet"></i>
+</div>
+
 <h3>ExpenseIQ</h3>
 
 <p>
@@ -1252,6 +1522,11 @@ and Reporting.
 <div class="col-lg-4">
 
 <div class="portfolio-card">
+
+
+<div class="ads-project-icon ads-project-icon--amber" aria-hidden="true">
+    <i class="fa-solid fa-robot"></i>
+</div>
 
 <h3>AI Automation Suite</h3>
 
@@ -1306,13 +1581,13 @@ ADS AI is ready to transform your business.
 
 <div class="cta-buttons">
 
-<a href="#contact" class="btn btn-primary btn-lg">
+<a href="https://dev.ads-ai.in/#contact" class="btn btn-primary btn-lg">
 
 Start Your Project
 
 </a>
 
-<a href="https://wa.me/91XXXXXXXXXX" class="btn btn-outline-light btn-lg">
+<a href="https://wa.me/916383777055" class="btn btn-outline-light btn-lg">
 
 <i class="fab fa-whatsapp"></i>
 
@@ -1366,13 +1641,7 @@ Let's build it together.
 <h4>Office</h4>
 
 <p>
-
-Bodinayakanur
-
-Tamil Nadu
-
-India
-
+Chennai, India
 </p>
 
 </div>
@@ -1388,9 +1657,8 @@ India
 <h4>Email</h4>
 
 <p>
-
-info@ads-ai.in
-
+<a href="mailto:tech@ads-ai.in">tech@ads-ai.in</a><br>
+<a href="mailto:team@ads-ai.in">team@ads-ai.in</a>
 </p>
 
 </div>
@@ -1406,9 +1674,7 @@ info@ads-ai.in
 <h4>Phone</h4>
 
 <p>
-
-+91 XXXXX XXXXX
-
+<a href="tel:+916383777055">+91 6383 777 0 55</a>
 </p>
 
 </div>
@@ -1424,9 +1690,11 @@ info@ads-ai.in
 <h4>WhatsApp</h4>
 
 <p>
-
-Quick Business Discussion
-
+<a
+href="https://wa.me/916383777055"
+target="_blank"
+rel="noopener noreferrer"
+>+91 6383 777 0 55</a>
 </p>
 
 </div>
@@ -1511,7 +1779,7 @@ placeholder="Describe your project..."></textarea>
 
 Send Enquiry
 
-</button>
+</a>
 
 </form>
 
@@ -1581,77 +1849,101 @@ for modern businesses.
 
 </div>
 
-<div class="col-lg-2">
 
+<div class="col-lg-2 ads-footer-menu-col">
+<div class="ads-footer-menu-card ads-footer-menu-card--violet">
+<div class="ads-footer-menu-card__head">
+<span class="ads-footer-menu-card__icon">
+<i class="fa-solid fa-building"></i>
+</span>
 <h5>Company</h5>
-
+</div>
 <ul>
 
-<li><a href="#">About</a></li>
+<li><a href="assets/ai-experiences/footer/about.html" class="ads-footer-ai-link" data-footer-ai="assets/ai-experiences/footer/about.html" data-footer-title="About" data-footer-tone="violet"><span>About</span><i class="fa-solid fa-arrow-right"></i></a></li>
 
-<li><a href="#">Careers</a></li>
+<li><a href="assets/ai-experiences/footer/careers.html" class="ads-footer-ai-link" data-footer-ai="assets/ai-experiences/footer/careers.html" data-footer-title="Careers" data-footer-tone="violet"><span>Careers</span><i class="fa-solid fa-arrow-right"></i></a></li>
 
-<li><a href="#">Portfolio</a></li>
+<li><a href="assets/ai-experiences/footer/portfolio.html" class="ads-footer-ai-link" data-footer-ai="assets/ai-experiences/footer/portfolio.html" data-footer-title="Portfolio" data-footer-tone="violet"><span>Portfolio</span><i class="fa-solid fa-arrow-right"></i></a></li>
 
-<li><a href="#">Blog</a></li>
+<li><a href="assets/ai-experiences/footer/blog.html" class="ads-footer-ai-link" data-footer-ai="assets/ai-experiences/footer/blog.html" data-footer-title="Blog" data-footer-tone="violet"><span>Blog</span><i class="fa-solid fa-arrow-right"></i></a></li>
 
 </ul>
-
+</div>
 </div>
 
-<div class="col-lg-2">
 
+
+<div class="col-lg-2 ads-footer-menu-col">
+<div class="ads-footer-menu-card ads-footer-menu-card--cyan">
+<div class="ads-footer-menu-card__head">
+<span class="ads-footer-menu-card__icon">
+<i class="fa-solid fa-cubes"></i>
+</span>
 <h5>Products</h5>
-
+</div>
 <ul>
 
-<li><a href="#">SprintIQ</a></li>
+<li><a href="assets/ai-experiences/footer/sprintiq.html" class="ads-footer-ai-link" data-footer-ai="assets/ai-experiences/footer/sprintiq.html" data-footer-title="SprintIQ" data-footer-tone="cyan"><span>SprintIQ</span><i class="fa-solid fa-arrow-right"></i></a></li>
 
-<li><a href="#">ADS ERP</a></li>
+<li><a href="assets/ai-experiences/footer/ads-erp.html" class="ads-footer-ai-link" data-footer-ai="assets/ai-experiences/footer/ads-erp.html" data-footer-title="ADS ERP" data-footer-tone="cyan"><span>ADS ERP</span><i class="fa-solid fa-arrow-right"></i></a></li>
 
-<li><a href="#">ADS CRM</a></li>
+<li><a href="assets/ai-experiences/footer/ads-crm.html" class="ads-footer-ai-link" data-footer-ai="assets/ai-experiences/footer/ads-crm.html" data-footer-title="ADS CRM" data-footer-tone="cyan"><span>ADS CRM</span><i class="fa-solid fa-arrow-right"></i></a></li>
 
-<li><a href="#">ExpenseIQ</a></li>
+<li><a href="assets/ai-experiences/footer/expenseiq.html" class="ads-footer-ai-link" data-footer-ai="assets/ai-experiences/footer/expenseiq.html" data-footer-title="ExpenseIQ" data-footer-tone="cyan"><span>ExpenseIQ</span><i class="fa-solid fa-arrow-right"></i></a></li>
 
 </ul>
-
+</div>
 </div>
 
-<div class="col-lg-2">
 
+
+<div class="col-lg-2 ads-footer-menu-col">
+<div class="ads-footer-menu-card ads-footer-menu-card--emerald">
+<div class="ads-footer-menu-card__head">
+<span class="ads-footer-menu-card__icon">
+<i class="fa-solid fa-wand-magic-sparkles"></i>
+</span>
 <h5>Solutions</h5>
-
+</div>
 <ul>
 
-<li><a href="#">AI Agents</a></li>
+<li><a href="assets/ai-experiences/footer/ai-agents.html" class="ads-footer-ai-link" data-footer-ai="assets/ai-experiences/footer/ai-agents.html" data-footer-title="AI Agents" data-footer-tone="emerald"><span>AI Agents</span><i class="fa-solid fa-arrow-right"></i></a></li>
 
-<li><a href="#">Automation</a></li>
+<li><a href="assets/ai-experiences/footer/automation.html" class="ads-footer-ai-link" data-footer-ai="assets/ai-experiences/footer/automation.html" data-footer-title="Automation" data-footer-tone="emerald"><span>Automation</span><i class="fa-solid fa-arrow-right"></i></a></li>
 
-<li><a href="#">Hotel ERP</a></li>
+<li><a href="assets/ai-experiences/footer/hotel-erp.html" class="ads-footer-ai-link" data-footer-ai="assets/ai-experiences/footer/hotel-erp.html" data-footer-title="Hotel ERP" data-footer-tone="emerald"><span>Hotel ERP</span><i class="fa-solid fa-arrow-right"></i></a></li>
 
-<li><a href="#">Mobile Apps</a></li>
+<li><a href="assets/ai-experiences/footer/mobile-apps.html" class="ads-footer-ai-link" data-footer-ai="assets/ai-experiences/footer/mobile-apps.html" data-footer-title="Mobile Apps" data-footer-tone="emerald"><span>Mobile Apps</span><i class="fa-solid fa-arrow-right"></i></a></li>
 
 </ul>
-
+</div>
 </div>
 
-<div class="col-lg-2">
 
+
+<div class="col-lg-2 ads-footer-menu-col">
+<div class="ads-footer-menu-card ads-footer-menu-card--amber">
+<div class="ads-footer-menu-card__head">
+<span class="ads-footer-menu-card__icon">
+<i class="fa-solid fa-headset"></i>
+</span>
 <h5>Support</h5>
-
+</div>
 <ul>
 
-<li><a href="#">Help Center</a></li>
+<li><a href="assets/ai-experiences/footer/help-center.html" class="ads-footer-ai-link" data-footer-ai="assets/ai-experiences/footer/help-center.html" data-footer-title="Help Center" data-footer-tone="amber"><span>Help Center</span><i class="fa-solid fa-arrow-right"></i></a></li>
 
-<li><a href="#">Privacy</a></li>
+<li><a href="assets/ai-experiences/footer/privacy.html" class="ads-footer-ai-link" data-footer-ai="assets/ai-experiences/footer/privacy.html" data-footer-title="Privacy" data-footer-tone="amber"><span>Privacy</span><i class="fa-solid fa-arrow-right"></i></a></li>
 
-<li><a href="#">Terms</a></li>
+<li><a href="assets/ai-experiences/footer/terms.html" class="ads-footer-ai-link" data-footer-ai="assets/ai-experiences/footer/terms.html" data-footer-title="Terms" data-footer-tone="amber"><span>Terms</span><i class="fa-solid fa-arrow-right"></i></a></li>
 
-<li><a href="#">Contact</a></li>
+<li><a href="assets/ai-experiences/footer/contact.html" class="ads-footer-ai-link" data-footer-ai="assets/ai-experiences/footer/contact.html" data-footer-title="Contact" data-footer-tone="amber"><span>Contact</span><i class="fa-solid fa-arrow-right"></i></a></li>
 
 </ul>
-
 </div>
+</div>
+
 
 </div>
 
