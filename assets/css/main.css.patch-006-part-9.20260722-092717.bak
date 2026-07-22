@@ -1,0 +1,165 @@
+
+/* =========================================================
+   CONTACT FORM TEXT VISIBILITY FIX
+========================================================= */
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea{
+
+    background:#1b2030 !important;
+    color:#ffffff !important;
+
+    border:1px solid rgba(255,255,255,.15);
+
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder{
+
+    color:rgba(255,255,255,.55) !important;
+
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus{
+
+    background:#1b2030 !important;
+    color:#ffffff !important;
+
+    border-color:#4f8cff !important;
+
+    box-shadow:0 0 0 .2rem rgba(79,140,255,.25);
+
+}
+
+.contact-form textarea{
+
+    caret-color:#ffffff;
+
+}
+
+.contact-form input:-webkit-autofill,
+.contact-form input:-webkit-autofill:hover,
+.contact-form input:-webkit-autofill:focus,
+.contact-form textarea:-webkit-autofill,
+.contact-form select:-webkit-autofill{
+
+    -webkit-text-fill-color:#ffffff !important;
+
+    -webkit-box-shadow:0 0 0 1000px #1b2030 inset !important;
+
+    transition:background-color 5000s ease-in-out 0s;
+
+}
+
+/* =========================================================
+   CONTACT FORM — FORCE MILKY WHITE TYPED TEXT
+========================================================= */
+
+#contactForm input,
+#contactForm textarea,
+#contactForm select,
+#contactForm .form-control,
+#contactForm .form-select{
+
+    color:#f8fafc !important;
+    -webkit-text-fill-color:#f8fafc !important;
+
+    opacity:1 !important;
+    text-shadow:none !important;
+
+    background-color:#151a29 !important;
+
+    caret-color:#ffffff !important;
+
+}
+
+/* Focus / typing state */
+
+#contactForm input:focus,
+#contactForm textarea:focus,
+#contactForm select:focus,
+#contactForm .form-control:focus,
+#contactForm .form-select:focus{
+
+    color:#ffffff !important;
+    -webkit-text-fill-color:#ffffff !important;
+
+    opacity:1 !important;
+
+    background-color:#151a29 !important;
+
+    border-color:#4f8cff !important;
+
+    box-shadow:
+        0 0 0 .18rem rgba(79,140,255,.22) !important;
+
+}
+
+/* Active and filled states */
+
+#contactForm input:active,
+#contactForm textarea:active,
+#contactForm select:active{
+
+    color:#ffffff !important;
+    -webkit-text-fill-color:#ffffff !important;
+
+}
+
+/* Placeholder */
+
+#contactForm input::placeholder,
+#contactForm textarea::placeholder{
+
+    color:#aeb8ca !important;
+    -webkit-text-fill-color:#aeb8ca !important;
+
+    opacity:1 !important;
+
+}
+
+/* Select selected text and dropdown options */
+
+#contactForm select,
+#contactForm select option{
+
+    color:#f8fafc !important;
+    background:#151a29 !important;
+
+}
+
+/* Chrome autofill */
+
+#contactForm input:-webkit-autofill,
+#contactForm input:-webkit-autofill:hover,
+#contactForm input:-webkit-autofill:focus,
+#contactForm textarea:-webkit-autofill,
+#contactForm textarea:-webkit-autofill:hover,
+#contactForm textarea:-webkit-autofill:focus,
+#contactForm select:-webkit-autofill{
+
+    -webkit-text-fill-color:#ffffff !important;
+
+    caret-color:#ffffff !important;
+
+    -webkit-box-shadow:
+        0 0 0 1000px #151a29 inset !important;
+
+    box-shadow:
+        0 0 0 1000px #151a29 inset !important;
+
+    opacity:1 !important;
+
+}
+
+/* Firefox */
+
+#contactForm input,
+#contactForm textarea{
+
+    -moz-text-fill-color:#f8fafc;
+
+}

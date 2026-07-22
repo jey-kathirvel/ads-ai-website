@@ -14859,3 +14859,229 @@ body.ads-footer-ai-modal-open{
 }
 
 /* END ADS AI V16 - MOBILE MENU DIRECT CHILD GHOST REPAIR */
+
+/* =========================================================
+   CONTACT FORM — FINAL TYPED TEXT VISIBILITY FIX
+========================================================= */
+
+#contact #contactForm input,
+#contact #contactForm textarea,
+#contact #contactForm select,
+#contact #contactForm .form-control,
+#contact #contactForm .form-select{
+
+    color:#f8fafc !important;
+    -webkit-text-fill-color:#f8fafc !important;
+
+    background:#151a29 !important;
+    caret-color:#ffffff !important;
+
+    opacity:1 !important;
+}
+
+#contact #contactForm input:hover,
+#contact #contactForm textarea:hover,
+#contact #contactForm select:hover,
+#contact #contactForm input:focus,
+#contact #contactForm textarea:focus,
+#contact #contactForm select:focus,
+#contact #contactForm .form-control:focus,
+#contact #contactForm .form-select:focus{
+
+    color:#ffffff !important;
+    -webkit-text-fill-color:#ffffff !important;
+
+    background:#151a29 !important;
+    caret-color:#ffffff !important;
+
+    border-color:#4f8cff !important;
+
+    opacity:1 !important;
+}
+
+#contact #contactForm input::placeholder,
+#contact #contactForm textarea::placeholder{
+
+    color:#b8c2d4 !important;
+    -webkit-text-fill-color:#b8c2d4 !important;
+
+    opacity:1 !important;
+}
+
+#contact #contactForm select option{
+
+    color:#f8fafc !important;
+    background:#151a29 !important;
+}
+
+#contact #contactForm input:-webkit-autofill,
+#contact #contactForm input:-webkit-autofill:hover,
+#contact #contactForm input:-webkit-autofill:focus,
+#contact #contactForm textarea:-webkit-autofill,
+#contact #contactForm textarea:-webkit-autofill:hover,
+#contact #contactForm textarea:-webkit-autofill:focus{
+
+    -webkit-text-fill-color:#ffffff !important;
+
+    -webkit-box-shadow:
+        0 0 0 1000px #151a29 inset !important;
+
+    box-shadow:
+        0 0 0 1000px #151a29 inset !important;
+
+    caret-color:#ffffff !important;
+}
+
+/* PATCH-006 PART-6: AI DRAFT LAYOUT FIX START */
+
+#contact #contactForm .ai-draft-actions{
+    display:grid !important;
+    grid-template-columns:1fr !important;
+    gap:8px !important;
+
+    width:100% !important;
+
+    margin:
+        12px 0 18px 0 !important;
+
+    padding:0 !important;
+}
+
+#contact #contactForm #generateAiDraftButton{
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    gap:9px !important;
+
+    width:100% !important;
+    min-height:46px !important;
+
+    margin:0 !important;
+    padding:11px 18px !important;
+
+    border:
+        1px solid rgba(96,165,250,.55) !important;
+
+    border-radius:12px !important;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(124,58,237,.92),
+            rgba(37,99,235,.92)
+        ) !important;
+
+    color:#ffffff !important;
+    -webkit-text-fill-color:#ffffff !important;
+
+    font-size:14px !important;
+    font-weight:700 !important;
+    line-height:1.2 !important;
+
+    opacity:1 !important;
+
+    box-shadow:
+        0 10px 24px rgba(37,99,235,.25) !important;
+
+    cursor:pointer !important;
+}
+
+#contact #contactForm #generateAiDraftButton:hover:not(:disabled){
+    transform:translateY(-1px) !important;
+
+    background:
+        linear-gradient(
+            135deg,
+            #8b5cf6,
+            #2563eb
+        ) !important;
+
+    border-color:
+        rgba(147,197,253,.90) !important;
+
+    box-shadow:
+        0 14px 28px rgba(37,99,235,.34) !important;
+}
+
+#contact #contactForm #generateAiDraftButton:disabled{
+    background:
+        linear-gradient(
+            135deg,
+            rgba(71,85,105,.92),
+            rgba(51,65,85,.92)
+        ) !important;
+
+    border-color:
+        rgba(148,163,184,.34) !important;
+
+    color:#cbd5e1 !important;
+    -webkit-text-fill-color:#cbd5e1 !important;
+
+    opacity:1 !important;
+
+    box-shadow:none !important;
+
+    cursor:not-allowed !important;
+}
+
+#contact #contactForm #generateAiDraftButton span{
+    color:inherit !important;
+    -webkit-text-fill-color:inherit !important;
+
+    font-size:inherit !important;
+    font-weight:inherit !important;
+
+    opacity:1 !important;
+}
+
+#contact #contactForm #aiDraftHelp{
+    display:block !important;
+
+    width:100% !important;
+
+    margin:0 !important;
+    padding:0 4px !important;
+
+    color:#cbd5e1 !important;
+    -webkit-text-fill-color:#cbd5e1 !important;
+
+    font-size:12px !important;
+    font-weight:500 !important;
+    line-height:1.5 !important;
+
+    text-align:left !important;
+
+    opacity:1 !important;
+}
+
+#contact #contactForm .ai-draft-notice{
+    width:100% !important;
+
+    margin:
+        12px 0 0 0 !important;
+}
+
+#contact #contactForm textarea[name="message"]{
+    margin-top:0 !important;
+}
+
+@media (max-width:575.98px){
+
+    #contact #contactForm .ai-draft-actions{
+        margin-bottom:16px !important;
+    }
+
+    #contact #contactForm #generateAiDraftButton{
+        min-height:48px !important;
+        font-size:13px !important;
+    }
+
+    #contact #contactForm #aiDraftHelp{
+        padding:0 2px !important;
+        text-align:center !important;
+    }
+
+}
+
+/* PATCH-006 PART-6: AI DRAFT LAYOUT FIX END */
+

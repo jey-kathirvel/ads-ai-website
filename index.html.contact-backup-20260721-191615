@@ -1,0 +1,1980 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ADS AI | AI Development | ERP | CRM | AI Automation</title>
+
+<meta name="description" content="ADS AI develops AI-powered Enterprise Software, ERP, CRM, Hotel Booking Systems, AI Automation, AI Agents and Mobile Applications.">
+
+<meta name="keywords" content="AI, ERP, CRM, Automation, AI Agents, Hotel Booking, SprintIQ">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/css/style.css">
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=MuseoModerno:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="background-grid"></div>
+
+<header class="header">
+
+<div class="container">
+
+<nav class="navbar navbar-expand-lg">
+
+<a href="https://dev.ads-ai.in/#home"
+   class="navbar-brand logo ads-ai-brand"
+   aria-label="ADS AI Home">
+
+    <span class="ads-ai-brand__name">ads-ai</span>
+    <span class="ads-ai-brand__tagline">AI Powered Company</span>
+
+</a>
+
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation">
+
+<span class="navbar-toggler-icon"></span>
+
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item">
+
+<a class="nav-link" href="#home"><span class="ads-ai-nav-icon ads-ai-nav-icon--violet" aria-hidden="true"><i class="fa-solid fa-house"></i></span><span class="ads-ai-nav-label">Home</span></a>
+
+</li>
+
+<li class="nav-item">
+
+<a class="nav-link" href="#services"><span class="ads-ai-nav-icon ads-ai-nav-icon--cyan" aria-hidden="true"><i class="fa-solid fa-wand-magic-sparkles"></i></span><span class="ads-ai-nav-label">Services</span></a>
+
+</li>
+
+<li class="nav-item">
+
+<a class="nav-link" href="#products"><span class="ads-ai-nav-icon ads-ai-nav-icon--blue" aria-hidden="true"><i class="fa-solid fa-cubes"></i></span><span class="ads-ai-nav-label">Products</span></a>
+
+</li>
+
+<li class="nav-item">
+
+<a class="nav-link" href="#technology"><span class="ads-ai-nav-icon ads-ai-nav-icon--green" aria-hidden="true"><i class="fa-solid fa-microchip"></i></span><span class="ads-ai-nav-label">Technology</span></a>
+
+</li>
+
+<li class="nav-item">
+
+<a class="nav-link" href="#portfolio"><span class="ads-ai-nav-icon ads-ai-nav-icon--pink" aria-hidden="true"><i class="fa-solid fa-briefcase"></i></span><span class="ads-ai-nav-label">Portfolio</span></a>
+
+</li>
+
+<li class="nav-item">
+
+<a class="nav-link" href="#contact"><span class="ads-ai-nav-icon ads-ai-nav-icon--amber" aria-hidden="true"><i class="fa-solid fa-paper-plane"></i></span><span class="ads-ai-nav-label">Contact</span></a>
+
+</li>
+
+</ul>
+
+<a href="https://dev.ads-ai.in/#contact" class="btn btn-primary ms-4">
+
+Book Meeting
+
+</a>
+
+</div>
+
+</nav>
+
+</div>
+
+</header>
+
+<section class="hero" id="home">
+
+<!-- =========================================================
+ADS AI V3 — AI PLAYGROUND
+Decorative interactive intelligence-orb layer
+========================================================= -->
+
+<div
+    class="ads-ai-playground"
+    id="adsAiPlayground"
+    aria-hidden="true"
+>
+
+    <div
+        class="ads-ai-playground__scene"
+        id="adsAiPlaygroundScene"
+    >
+
+            <!-- ADS AI V3 EXTRA PREMIUM COLOR ORBS -->
+
+            <div
+                class="ads-ai-orb ads-ai-orb--vision"
+                data-orb="vision"
+                aria-hidden="true"
+            >
+                <div class="ads-ai-orb__surface"></div>
+                <span class="ads-ai-orb__label">Vision</span>
+            </div>
+
+            <div
+                class="ads-ai-orb ads-ai-orb--agents"
+                data-orb="agents"
+                aria-hidden="true"
+            >
+                <div class="ads-ai-orb__surface"></div>
+                <span class="ads-ai-orb__label">Agents</span>
+            </div>
+
+            <div
+                class="ads-ai-orb ads-ai-orb--api"
+                data-orb="api"
+                aria-hidden="true"
+            >
+                <div class="ads-ai-orb__surface"></div>
+                <span class="ads-ai-orb__label">API</span>
+            </div>
+
+            <div
+                class="ads-ai-orb ads-ai-orb--rag"
+                data-orb="rag"
+                aria-hidden="true"
+            >
+                <div class="ads-ai-orb__surface"></div>
+                <span class="ads-ai-orb__label">RAG</span>
+            </div>
+
+            <div
+                class="ads-ai-orb ads-ai-orb--mobile"
+                data-orb="mobile"
+                aria-hidden="true"
+            >
+                <div class="ads-ai-orb__surface"></div>
+                <span class="ads-ai-orb__label">Mobile</span>
+            </div>
+
+            <div
+                class="ads-ai-orb ads-ai-orb--security"
+                data-orb="security"
+                aria-hidden="true"
+            >
+                <div class="ads-ai-orb__surface"></div>
+                <span class="ads-ai-orb__label">Secure</span>
+            </div>
+
+            <div
+                class="ads-ai-orb ads-ai-orb--growth"
+                data-orb="growth"
+                aria-hidden="true"
+            >
+                <div class="ads-ai-orb__surface"></div>
+                <span class="ads-ai-orb__label">Growth</span>
+            </div>
+
+            <div
+                class="ads-ai-orb ads-ai-orb--neural"
+                data-orb="neural"
+                aria-hidden="true"
+            >
+                <div class="ads-ai-orb__surface"></div>
+                <span class="ads-ai-orb__label">Neural</span>
+            </div>
+
+            <!-- END ADS AI V3 EXTRA PREMIUM COLOR ORBS -->
+
+
+        <!-- Ambient connection canvas -->
+
+        <canvas
+            class="ads-ai-playground__connections"
+            id="adsAiConnections"
+        ></canvas>
+
+        <!-- AI Core Orb -->
+
+        <div
+            class="ads-ai-orb ads-ai-orb--ai"
+            data-orb="ai"
+            data-label="AI"
+            data-size="96"
+            data-speed="1.00"
+        >
+            <span class="ads-ai-orb__halo"></span>
+
+            <span class="ads-ai-orb__surface">
+                <span class="ads-ai-orb__shine"></span>
+                <span class="ads-ai-orb__label">AI</span>
+            </span>
+        </div>
+
+        <!-- ERP Orb -->
+
+        <div
+            class="ads-ai-orb ads-ai-orb--erp"
+            data-orb="erp"
+            data-label="ERP"
+            data-size="78"
+            data-speed="0.86"
+        >
+            <span class="ads-ai-orb__halo"></span>
+
+            <span class="ads-ai-orb__surface">
+                <span class="ads-ai-orb__shine"></span>
+                <span class="ads-ai-orb__label">ERP</span>
+            </span>
+        </div>
+
+        <!-- CRM Orb -->
+
+        <div
+            class="ads-ai-orb ads-ai-orb--crm"
+            data-orb="crm"
+            data-label="CRM"
+            data-size="72"
+            data-speed="0.92"
+        >
+            <span class="ads-ai-orb__halo"></span>
+
+            <span class="ads-ai-orb__surface">
+                <span class="ads-ai-orb__shine"></span>
+                <span class="ads-ai-orb__label">CRM</span>
+            </span>
+        </div>
+
+        <!-- Cloud Orb -->
+
+        <div
+            class="ads-ai-orb ads-ai-orb--cloud"
+            data-orb="cloud"
+            data-label="Cloud"
+            data-size="68"
+            data-speed="0.78"
+        >
+            <span class="ads-ai-orb__halo"></span>
+
+            <span class="ads-ai-orb__surface">
+                <span class="ads-ai-orb__shine"></span>
+                <span class="ads-ai-orb__label">Cloud</span>
+            </span>
+        </div>
+
+        <!-- Automation Orb -->
+
+        <div
+            class="ads-ai-orb ads-ai-orb--automation"
+            data-orb="automation"
+            data-label="Auto"
+            data-size="64"
+            data-speed="1.08"
+        >
+            <span class="ads-ai-orb__halo"></span>
+
+            <span class="ads-ai-orb__surface">
+                <span class="ads-ai-orb__shine"></span>
+                <span class="ads-ai-orb__label">Auto</span>
+            </span>
+        </div>
+
+        <!-- Data Orb -->
+
+        <div
+            class="ads-ai-orb ads-ai-orb--data"
+            data-orb="data"
+            data-label="Data"
+            data-size="58"
+            data-speed="0.96"
+        >
+            <span class="ads-ai-orb__halo"></span>
+
+            <span class="ads-ai-orb__surface">
+                <span class="ads-ai-orb__shine"></span>
+                <span class="ads-ai-orb__label">Data</span>
+            </span>
+        </div>
+
+        <!-- Decorative particles -->
+
+        <span
+            class="ads-ai-particle ads-ai-particle--1"
+        ></span>
+
+        <span
+            class="ads-ai-particle ads-ai-particle--2"
+        ></span>
+
+        <span
+            class="ads-ai-particle ads-ai-particle--3"
+        ></span>
+
+        <span
+            class="ads-ai-particle ads-ai-particle--4"
+        ></span>
+
+        <span
+            class="ads-ai-particle ads-ai-particle--5"
+        ></span>
+
+        <span
+            class="ads-ai-particle ads-ai-particle--6"
+        ></span>
+
+    </div>
+
+</div>
+
+<!-- =========================================================
+END ADS AI V3 — AI PLAYGROUND
+========================================================= -->
+
+
+<div class="container">
+
+<div class="row align-items-center">
+
+<div class="col-lg-6">
+
+<span class="hero-tag">
+
+AI Powered Digital Engineering
+
+</span>
+
+<h1>
+
+Building Intelligent
+
+<span>
+
+Business Platforms
+
+</span>
+
+with Artificial Intelligence
+
+</h1>
+
+<p>
+
+ADS AI develops modern Enterprise Platforms including ERP, CRM,
+Hotel Booking Systems, AI Agents, AI Automation, Mobile Applications,
+Cloud Platforms and Sprint Planning Software for businesses worldwide.
+
+</p>
+
+<div class="hero-buttons">
+
+<a href="https://dev.ads-ai.in/#contact" class="btn btn-primary btn-lg">
+
+Start Your Project
+
+</a>
+
+<a href="https://dev.ads-ai.in/#portfolio" class="btn btn-outline-light btn-lg">
+
+View Portfolio
+
+</a>
+
+</div>
+
+<div class="hero-stats">
+
+<div>
+
+<h2>150+</h2>
+
+<p>Projects</p>
+
+</div>
+
+<div>
+
+<h2>35+</h2>
+
+<p>Clients</p>
+
+</div>
+
+<div>
+
+<h2>99%</h2>
+
+<p>Automation</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-6">
+
+<div class="hero-card">
+
+<div class="hero-card-header">
+
+<span class="online-dot"></span>
+
+AI Platform Online
+
+</div>
+
+<div class="terminal">
+
+<div>> Initializing ADS AI...</div>
+
+<div>✓ AI Engine Ready</div>
+
+<div>✓ ERP Connected</div>
+
+<div>✓ CRM Connected</div>
+
+<div>✓ Hotel Booking Ready</div>
+
+<div>✓ SprintIQ Connected</div>
+
+<div>✓ AI Agents Running...</div>
+
+</div>
+
+<div class="dashboard">
+
+<div class="dashboard-item">
+
+<h5>AI Automation</h5>
+
+<div class="progress">
+
+<div class="progress-bar w-100"></div>
+
+</div>
+
+</div>
+
+<div class="dashboard-item">
+
+<h5>Cloud Platform</h5>
+
+<div class="progress">
+
+<div class="progress-bar w-75"></div>
+
+</div>
+
+</div>
+
+<div class="dashboard-item">
+
+<h5>Business Growth</h5>
+
+<div class="progress">
+
+<div class="progress-bar w-100"></div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<!-- ======================================================
+SERVICES
+====================================================== -->
+
+<section class="section" id="services">
+
+<div class="container">
+
+<div class="section-title">
+
+<span>OUR EXPERTISE</span>
+
+<h2>Enterprise AI Solutions</h2>
+
+<p>
+
+We help businesses transform digitally using Artificial Intelligence,
+Cloud Engineering and Enterprise Software Development.
+
+</p>
+
+</div>
+
+<div class="row g-4">
+
+<div class="col-lg-4 col-md-6">
+
+<div class="service-card">
+
+<div class="service-icon">
+
+<i class="fa-solid fa-brain"></i>
+
+</div>
+
+<h3>Artificial Intelligence</h3>
+
+<p>
+
+Custom AI solutions, Generative AI,
+AI Agents, RAG Systems,
+Chatbots and Business Intelligence.
+
+</p>
+
+<ul>
+
+<li>OpenAI Integration</li>
+
+<li>Claude AI</li>
+
+<li>Gemini AI</li>
+
+<li>LLM Applications</li>
+
+<li>AI Agents</li>
+
+</ul>
+
+<a href="#">
+
+Learn More
+
+<i class="fa-solid fa-arrow-right"></i>
+
+</a>
+
+</div>
+
+</div>
+
+<div class="col-lg-4 col-md-6">
+
+<div class="service-card">
+
+<div class="service-icon">
+
+<i class="fa-solid fa-gears"></i>
+
+</div>
+
+<h3>AI Automation</h3>
+
+<p>
+
+Automate repetitive business
+operations using AI workflows
+and cloud automation.
+
+</p>
+
+<ul>
+
+<li>Workflow Automation</li>
+
+<li>Email Automation</li>
+
+<li>CRM Automation</li>
+
+<li>ERP Automation</li>
+
+<li>Document AI</li>
+
+</ul>
+
+<a href="#">
+
+Learn More
+
+<i class="fa-solid fa-arrow-right"></i>
+
+</a>
+
+</div>
+
+</div>
+
+<div class="col-lg-4 col-md-6">
+
+<div class="service-card">
+
+<div class="service-icon">
+
+<i class="fa-solid fa-building"></i>
+
+</div>
+
+<h3>Enterprise ERP</h3>
+
+<p>
+
+Complete ERP development
+for Manufacturing,
+Retail, Healthcare,
+Hotels and Finance.
+
+</p>
+
+<ul>
+
+<li>Inventory</li>
+
+<li>HRMS</li>
+
+<li>Finance</li>
+
+<li>Purchasing</li>
+
+<li>GST Billing</li>
+
+</ul>
+
+<a href="#">
+
+Learn More
+
+<i class="fa-solid fa-arrow-right"></i>
+
+</a>
+
+</div>
+
+</div>
+
+<div class="col-lg-4 col-md-6">
+
+<div class="service-card">
+
+<div class="service-icon">
+
+<i class="fa-solid fa-users"></i>
+
+</div>
+
+<h3>CRM Development</h3>
+
+<p>
+
+Modern customer relationship
+management software
+tailored for your organization.
+
+</p>
+
+<ul>
+
+<li>Lead Management</li>
+
+<li>Sales Pipeline</li>
+
+<li>Marketing</li>
+
+<li>Support Desk</li>
+
+<li>Analytics</li>
+
+</ul>
+
+<a href="#">
+
+Learn More
+
+<i class="fa-solid fa-arrow-right"></i>
+
+</a>
+
+</div>
+
+</div>
+
+<div class="col-lg-4 col-md-6">
+
+<div class="service-card">
+
+<div class="service-icon">
+
+<i class="fa-solid fa-hotel"></i>
+
+</div>
+
+<h3>Hotel Solutions</h3>
+
+<p>
+
+Booking engines,
+Property Management,
+Online Payments,
+Guest Experience
+and Hotel ERP.
+
+</p>
+
+<ul>
+
+<li>Online Booking</li>
+
+<li>Room Inventory</li>
+
+<li>Payment Gateway</li>
+
+<li>Invoices</li>
+
+<li>Guest Management</li>
+
+</ul>
+
+<a href="#">
+
+Learn More
+
+<i class="fa-solid fa-arrow-right"></i>
+
+</a>
+
+</div>
+
+</div>
+
+<div class="col-lg-4 col-md-6">
+
+<div class="service-card">
+
+<div class="service-icon">
+
+<i class="fa-solid fa-mobile-screen-button"></i>
+
+</div>
+
+<h3>Mobile Applications</h3>
+
+<p>
+
+Android,
+iOS and Cross Platform
+business applications
+powered by AI.
+
+</p>
+
+<ul>
+
+<li>Flutter</li>
+
+<li>React Native</li>
+
+<li>Android</li>
+
+<li>iOS</li>
+
+<li>API Integration</li>
+
+</ul>
+
+<a href="#">
+
+Learn More
+
+<i class="fa-solid fa-arrow-right"></i>
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ======================================================
+PRODUCTS
+====================================================== -->
+
+<section class="section dark-section" id="products">
+
+<div class="container">
+
+<div class="section-title">
+
+<span>OUR PRODUCTS</span>
+
+<h2>Enterprise Product Ecosystem</h2>
+
+<p>
+
+Modern platforms engineered to simplify business operations.
+
+</p>
+
+</div>
+
+<div class="row g-4">
+
+<div class="col-lg-4">
+
+<div class="product-card">
+
+<div class="product-logo">
+
+<i class="fa-solid fa-layer-group"></i>
+
+</div>
+
+<h3>SprintIQ</h3>
+
+<p>
+
+AI Powered Agile Project Management
+for Product Teams.
+
+</p>
+
+<span class="product-tag">
+
+Coming Soon
+
+</span>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="product-card">
+
+<div class="product-logo">
+
+<i class="fa-solid fa-building"></i>
+
+</div>
+
+<h3>ADS ERP</h3>
+
+<p>
+
+Complete Enterprise Resource Planning
+Platform.
+
+</p>
+
+<span class="product-tag">
+
+Enterprise
+
+</span>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="product-card">
+
+<div class="product-logo">
+
+<i class="fa-solid fa-users"></i>
+
+</div>
+
+<h3>ADS CRM</h3>
+
+<p>
+
+Sales,
+Marketing,
+Customer Success
+Platform.
+
+</p>
+
+<span class="product-tag">
+
+Cloud
+
+</span>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="product-card">
+
+<div class="product-logo">
+
+<i class="fa-solid fa-hotel"></i>
+
+</div>
+
+<h3>HotelFlow AI</h3>
+
+<p>
+
+Hotel Booking,
+PMS,
+Billing,
+Inventory,
+Guest Management.
+
+</p>
+
+<span class="product-tag">
+
+Hospitality
+
+</span>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="product-card">
+
+<div class="product-logo">
+
+<i class="fa-solid fa-wallet"></i>
+
+</div>
+
+<h3>ExpenseIQ</h3>
+
+<p>
+
+Expense Tracking,
+Approvals,
+Reports
+and Finance Automation.
+
+</p>
+
+<span class="product-tag">
+
+Finance
+
+</span>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="product-card">
+
+<div class="product-logo">
+
+<i class="fa-solid fa-robot"></i>
+
+</div>
+
+<h3>ADS AI Studio</h3>
+
+<p>
+
+Create,
+Deploy,
+Manage
+AI Agents.
+
+</p>
+
+<span class="product-tag">
+
+AI Platform
+
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ======================================================
+TECHNOLOGY STACK
+====================================================== -->
+
+<section class="section" id="technology">
+
+<div class="container">
+
+<div class="section-title">
+
+<span>TECHNOLOGY</span>
+
+<h2>Modern Technology Stack</h2>
+
+<p>
+
+We leverage the latest technologies to build scalable,
+secure and AI-powered enterprise applications.
+
+</p>
+
+</div>
+
+<div class="row g-4">
+
+<div class="col-lg-3 col-md-6">
+
+<div class="tech-card">
+
+<i class="fa-brands fa-python"></i>
+
+<h4>Python</h4>
+
+<p>
+
+FastAPI • Django • Flask
+
+AI • Automation • APIs
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="tech-card">
+
+<i class="fa-brands fa-react"></i>
+
+<h4>React</h4>
+
+<p>
+
+Modern Dashboards
+
+Enterprise UI
+
+Responsive Apps
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="tech-card">
+
+<i class="fa-brands fa-node-js"></i>
+
+<h4>Node.js</h4>
+
+<p>
+
+Backend APIs
+
+Microservices
+
+Automation
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="tech-card">
+
+<i class="fa-solid fa-database"></i>
+
+<h4>Database</h4>
+
+<p>
+
+PostgreSQL
+
+MySQL
+
+MongoDB
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="tech-card">
+
+<i class="fa-brands fa-docker"></i>
+
+<h4>Docker</h4>
+
+<p>
+
+Containerization
+
+Deployment
+
+CI/CD
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="tech-card">
+
+<i class="fa-brands fa-aws"></i>
+
+<h4>Cloud</h4>
+
+<p>
+
+AWS
+
+Azure
+
+Hostinger VPS
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="tech-card">
+
+<i class="fa-solid fa-robot"></i>
+
+<h4>Artificial Intelligence</h4>
+
+<p>
+
+OpenAI
+
+Claude
+
+Gemini
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="tech-card">
+
+<i class="fa-solid fa-shield-halved"></i>
+
+<h4>Security</h4>
+
+<p>
+
+SSL
+
+OAuth
+
+JWT
+
+Encryption
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ======================================================
+WHY ADS AI
+====================================================== -->
+
+<section class="section dark-section">
+
+<div class="container">
+
+<div class="section-title">
+
+<span>WHY ADS AI</span>
+
+<h2>Why Businesses Choose ADS AI</h2>
+
+</div>
+
+<div class="row g-4">
+
+<div class="col-lg-4">
+
+<div class="feature-card">
+
+<i class="fa-solid fa-bolt"></i>
+
+<h3>AI First</h3>
+
+<p>
+
+Every solution is designed with Artificial Intelligence,
+Automation and intelligent decision making.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="feature-card">
+
+<i class="fa-solid fa-cloud"></i>
+
+<h3>Cloud Native</h3>
+
+<p>
+
+Scalable cloud infrastructure
+ready for startups,
+SMEs and enterprises.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="feature-card">
+
+<i class="fa-solid fa-chart-line"></i>
+
+<h3>Business Growth</h3>
+
+<p>
+
+Helping businesses improve
+productivity,
+sales and customer experience.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="feature-card">
+
+<i class="fa-solid fa-lock"></i>
+
+<h3>Enterprise Security</h3>
+
+<p>
+
+Secure authentication,
+encrypted communication
+and protected infrastructure.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="feature-card">
+
+<i class="fa-solid fa-headset"></i>
+
+<h3>Dedicated Support</h3>
+
+<p>
+
+Long-term maintenance,
+feature enhancements
+and technical consultation.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="feature-card">
+
+<i class="fa-solid fa-rocket"></i>
+
+<h3>Fast Delivery</h3>
+
+<p>
+
+Rapid development using
+modern frameworks,
+DevOps and AI-assisted engineering.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ======================================================
+PORTFOLIO
+====================================================== -->
+
+<section class="section" id="portfolio">
+
+<div class="container">
+
+<div class="section-title">
+
+<span>OUR WORK</span>
+
+<h2>Featured Products & Projects</h2>
+
+</div>
+
+<div class="row g-4">
+
+<div class="col-lg-4">
+
+<div class="portfolio-card">
+
+
+<div class="ads-project-icon ads-project-icon--violet" aria-hidden="true">
+    <i class="fa-solid fa-list-check"></i>
+</div>
+
+<h3>SprintIQ</h3>
+
+<p>
+
+AI Powered Sprint Planning
+Platform for Agile Teams.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="portfolio-card">
+
+
+<div class="ads-project-icon ads-project-icon--cyan" aria-hidden="true">
+    <i class="fa-solid fa-hotel"></i>
+</div>
+
+<h3>HotelFlow AI</h3>
+
+<p>
+
+Hotel Booking,
+PMS,
+Billing,
+Inventory &
+Guest Management.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="portfolio-card">
+
+
+<div class="ads-project-icon ads-project-icon--blue" aria-hidden="true">
+    <i class="fa-solid fa-cubes"></i>
+</div>
+
+<h3>Enterprise ERP</h3>
+
+<p>
+
+Integrated ERP Platform
+covering Finance,
+HR,
+Inventory,
+CRM and Purchasing.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="portfolio-card">
+
+
+<div class="ads-project-icon ads-project-icon--green" aria-hidden="true">
+    <i class="fa-solid fa-users"></i>
+</div>
+
+<h3>ADS CRM</h3>
+
+<p>
+
+Lead Management,
+Sales Automation
+and Customer Success.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="portfolio-card">
+
+
+<div class="ads-project-icon ads-project-icon--pink" aria-hidden="true">
+    <i class="fa-solid fa-wallet"></i>
+</div>
+
+<h3>ExpenseIQ</h3>
+
+<p>
+
+Cloud Expense Management
+with AI Analytics
+and Reporting.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="portfolio-card">
+
+
+<div class="ads-project-icon ads-project-icon--amber" aria-hidden="true">
+    <i class="fa-solid fa-robot"></i>
+</div>
+
+<h3>AI Automation Suite</h3>
+
+<p>
+
+Enterprise AI Agents,
+Workflow Automation,
+Document Processing
+and Business Intelligence.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ======================================================
+CALL TO ACTION
+====================================================== -->
+
+<section class="cta-section">
+
+<div class="container">
+
+<div class="cta-box">
+
+<span class="cta-badge">
+
+🚀 READY TO BUILD?
+
+</span>
+
+<h2>
+
+Let's Build Your Next AI Product Together
+
+</h2>
+
+<p>
+
+Whether you're planning an AI Startup, Enterprise ERP,
+CRM Platform, Hotel Booking Solution or AI Automation,
+ADS AI is ready to transform your business.
+
+</p>
+
+<div class="cta-buttons">
+
+<a href="https://dev.ads-ai.in/#contact" class="btn btn-primary btn-lg">
+
+Start Your Project
+
+</a>
+
+<a href="https://wa.me/916383777055" class="btn btn-outline-light btn-lg">
+
+<i class="fab fa-whatsapp"></i>
+
+WhatsApp Us
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ======================================================
+CONTACT
+====================================================== -->
+
+<section class="section" id="contact">
+
+<div class="container">
+
+<div class="section-title">
+
+<span>CONTACT</span>
+
+<h2>Let's Connect</h2>
+
+<p>
+
+Have an idea?
+Let's build it together.
+
+</p>
+
+</div>
+
+<div class="row g-5">
+
+<div class="col-lg-5">
+
+<div class="contact-info">
+
+<div class="contact-card">
+
+<i class="fa-solid fa-location-dot"></i>
+
+<div>
+
+<h4>Office</h4>
+
+<p>
+Chennai, India
+</p>
+
+</div>
+
+</div>
+
+<div class="contact-card">
+
+<i class="fa-solid fa-envelope"></i>
+
+<div>
+
+<h4>Email</h4>
+
+<p>
+<a href="mailto:tech@ads-ai.in">tech@ads-ai.in</a><br>
+<a href="mailto:team@ads-ai.in">team@ads-ai.in</a>
+</p>
+
+</div>
+
+</div>
+
+<div class="contact-card">
+
+<i class="fa-solid fa-phone"></i>
+
+<div>
+
+<h4>Phone</h4>
+
+<p>
+<a href="tel:+916383777055">+91 6383 777 0 55</a>
+</p>
+
+</div>
+
+</div>
+
+<div class="contact-card">
+
+<i class="fab fa-whatsapp"></i>
+
+<div>
+
+<h4>WhatsApp</h4>
+
+<p>
+<a
+href="https://wa.me/916383777055"
+target="_blank"
+rel="noopener noreferrer"
+>+91 6383 777 0 55</a>
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-7">
+
+<div class="contact-form">
+
+<form>
+
+<div class="row">
+
+<div class="col-md-6 mb-4">
+
+<input
+type="text"
+class="form-control"
+placeholder="Full Name">
+
+</div>
+
+<div class="col-md-6 mb-4">
+
+<input
+type="email"
+class="form-control"
+placeholder="Email Address">
+
+</div>
+
+</div>
+
+<div class="mb-4">
+
+<input
+type="text"
+class="form-control"
+placeholder="Company">
+
+</div>
+
+<div class="mb-4">
+
+<select class="form-select">
+
+<option>Select Service</option>
+
+<option>AI Development</option>
+
+<option>ERP Development</option>
+
+<option>CRM Development</option>
+
+<option>AI Automation</option>
+
+<option>Hotel Booking</option>
+
+<option>Mobile Application</option>
+
+<option>SprintIQ</option>
+
+</select>
+
+</div>
+
+<div class="mb-4">
+
+<textarea
+rows="6"
+class="form-control"
+placeholder="Describe your project..."></textarea>
+
+</div>
+
+<button class="btn btn-primary btn-lg w-100">
+
+Send Enquiry
+
+</a>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ======================================================
+FOOTER
+====================================================== -->
+
+<footer class="footer">
+
+<div class="container">
+
+<div class="row">
+
+<div class="col-lg-4">
+
+<h2 class="footer-logo">
+
+ADS <span>AI</span>
+
+</h2>
+
+<p>
+
+AI Driven Enterprise Software Company
+building intelligent digital products
+for modern businesses.
+
+</p>
+
+<div class="social-links">
+
+<a href="#">
+
+<i class="fab fa-linkedin"></i>
+
+</a>
+
+<a href="#">
+
+<i class="fab fa-github"></i>
+
+</a>
+
+<a href="#">
+
+<i class="fab fa-youtube"></i>
+
+</a>
+
+<a href="#">
+
+<i class="fab fa-facebook"></i>
+
+</a>
+
+</div>
+
+</div>
+
+
+<div class="col-lg-2 ads-footer-menu-col">
+<div class="ads-footer-menu-card ads-footer-menu-card--violet">
+<div class="ads-footer-menu-card__head">
+<span class="ads-footer-menu-card__icon">
+<i class="fa-solid fa-building"></i>
+</span>
+<h5>Company</h5>
+</div>
+<ul>
+
+<li><a href="assets/ai-experiences/footer/about.html" class="ads-footer-ai-link" data-footer-ai="assets/ai-experiences/footer/about.html" data-footer-title="About" data-footer-tone="violet"><span>About</span><i class="fa-solid fa-arrow-right"></i></a></li>
+
+<li><a href="assets/ai-experiences/footer/careers.html" class="ads-footer-ai-link" data-footer-ai="assets/ai-experiences/footer/careers.html" data-footer-title="Careers" data-footer-tone="violet"><span>Careers</span><i class="fa-solid fa-arrow-right"></i></a></li>
+
+<li><a href="assets/ai-experiences/footer/portfolio.html" class="ads-footer-ai-link" data-footer-ai="assets/ai-experiences/footer/portfolio.html" data-footer-title="Portfolio" data-footer-tone="violet"><span>Portfolio</span><i class="fa-solid fa-arrow-right"></i></a></li>
+
+<li><a href="assets/ai-experiences/footer/blog.html" class="ads-footer-ai-link" data-footer-ai="assets/ai-experiences/footer/blog.html" data-footer-title="Blog" data-footer-tone="violet"><span>Blog</span><i class="fa-solid fa-arrow-right"></i></a></li>
+
+</ul>
+</div>
+</div>
+
+
+
+<div class="col-lg-2 ads-footer-menu-col">
+<div class="ads-footer-menu-card ads-footer-menu-card--cyan">
+<div class="ads-footer-menu-card__head">
+<span class="ads-footer-menu-card__icon">
+<i class="fa-solid fa-cubes"></i>
+</span>
+<h5>Products</h5>
+</div>
+<ul>
+
+<li><a href="assets/ai-experiences/footer/sprintiq.html" class="ads-footer-ai-link" data-footer-ai="assets/ai-experiences/footer/sprintiq.html" data-footer-title="SprintIQ" data-footer-tone="cyan"><span>SprintIQ</span><i class="fa-solid fa-arrow-right"></i></a></li>
+
+<li><a href="assets/ai-experiences/footer/ads-erp.html" class="ads-footer-ai-link" data-footer-ai="assets/ai-experiences/footer/ads-erp.html" data-footer-title="ADS ERP" data-footer-tone="cyan"><span>ADS ERP</span><i class="fa-solid fa-arrow-right"></i></a></li>
+
+<li><a href="assets/ai-experiences/footer/ads-crm.html" class="ads-footer-ai-link" data-footer-ai="assets/ai-experiences/footer/ads-crm.html" data-footer-title="ADS CRM" data-footer-tone="cyan"><span>ADS CRM</span><i class="fa-solid fa-arrow-right"></i></a></li>
+
+<li><a href="assets/ai-experiences/footer/expenseiq.html" class="ads-footer-ai-link" data-footer-ai="assets/ai-experiences/footer/expenseiq.html" data-footer-title="ExpenseIQ" data-footer-tone="cyan"><span>ExpenseIQ</span><i class="fa-solid fa-arrow-right"></i></a></li>
+
+</ul>
+</div>
+</div>
+
+
+
+<div class="col-lg-2 ads-footer-menu-col">
+<div class="ads-footer-menu-card ads-footer-menu-card--emerald">
+<div class="ads-footer-menu-card__head">
+<span class="ads-footer-menu-card__icon">
+<i class="fa-solid fa-wand-magic-sparkles"></i>
+</span>
+<h5>Solutions</h5>
+</div>
+<ul>
+
+<li><a href="assets/ai-experiences/footer/ai-agents.html" class="ads-footer-ai-link" data-footer-ai="assets/ai-experiences/footer/ai-agents.html" data-footer-title="AI Agents" data-footer-tone="emerald"><span>AI Agents</span><i class="fa-solid fa-arrow-right"></i></a></li>
+
+<li><a href="assets/ai-experiences/footer/automation.html" class="ads-footer-ai-link" data-footer-ai="assets/ai-experiences/footer/automation.html" data-footer-title="Automation" data-footer-tone="emerald"><span>Automation</span><i class="fa-solid fa-arrow-right"></i></a></li>
+
+<li><a href="assets/ai-experiences/footer/hotel-erp.html" class="ads-footer-ai-link" data-footer-ai="assets/ai-experiences/footer/hotel-erp.html" data-footer-title="Hotel ERP" data-footer-tone="emerald"><span>Hotel ERP</span><i class="fa-solid fa-arrow-right"></i></a></li>
+
+<li><a href="assets/ai-experiences/footer/mobile-apps.html" class="ads-footer-ai-link" data-footer-ai="assets/ai-experiences/footer/mobile-apps.html" data-footer-title="Mobile Apps" data-footer-tone="emerald"><span>Mobile Apps</span><i class="fa-solid fa-arrow-right"></i></a></li>
+
+</ul>
+</div>
+</div>
+
+
+
+<div class="col-lg-2 ads-footer-menu-col">
+<div class="ads-footer-menu-card ads-footer-menu-card--amber">
+<div class="ads-footer-menu-card__head">
+<span class="ads-footer-menu-card__icon">
+<i class="fa-solid fa-headset"></i>
+</span>
+<h5>Support</h5>
+</div>
+<ul>
+
+<li><a href="assets/ai-experiences/footer/help-center.html" class="ads-footer-ai-link" data-footer-ai="assets/ai-experiences/footer/help-center.html" data-footer-title="Help Center" data-footer-tone="amber"><span>Help Center</span><i class="fa-solid fa-arrow-right"></i></a></li>
+
+<li><a href="assets/ai-experiences/footer/privacy.html" class="ads-footer-ai-link" data-footer-ai="assets/ai-experiences/footer/privacy.html" data-footer-title="Privacy" data-footer-tone="amber"><span>Privacy</span><i class="fa-solid fa-arrow-right"></i></a></li>
+
+<li><a href="assets/ai-experiences/footer/terms.html" class="ads-footer-ai-link" data-footer-ai="assets/ai-experiences/footer/terms.html" data-footer-title="Terms" data-footer-tone="amber"><span>Terms</span><i class="fa-solid fa-arrow-right"></i></a></li>
+
+<li><a href="assets/ai-experiences/footer/contact.html" class="ads-footer-ai-link" data-footer-ai="assets/ai-experiences/footer/contact.html" data-footer-title="Contact" data-footer-tone="amber"><span>Contact</span><i class="fa-solid fa-arrow-right"></i></a></li>
+
+</ul>
+</div>
+</div>
+
+
+</div>
+
+<hr>
+
+<div class="footer-bottom">
+
+<p>
+
+© 2026 ADS AI Technologies.
+
+All Rights Reserved.
+
+</p>
+
+<p>
+
+Designed with ❤️ in India.
+
+</p>
+
+</div>
+
+</div>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="assets/js/app.js"></script>
+
+</body>
+
+</html>
