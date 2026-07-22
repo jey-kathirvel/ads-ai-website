@@ -1709,77 +1709,198 @@ rel="noopener noreferrer"
 
 <div class="contact-form">
 
-<form>
+<form
+id="contactForm"
+action="/api/contact.php"
+method="post"
+novalidate>
+
+<div
+id="contactFormStatus"
+class="alert d-none"
+role="alert"
+aria-live="polite"></div>
 
 <div class="row">
 
 <div class="col-md-6 mb-4">
 
+<label for="contactName" class="visually-hidden">
+Full Name
+</label>
+
 <input
+id="contactName"
+name="name"
 type="text"
 class="form-control"
-placeholder="Full Name">
+placeholder="Full Name"
+autocomplete="name"
+maxlength="100"
+required>
 
 </div>
 
 <div class="col-md-6 mb-4">
 
+<label for="contactEmail" class="visually-hidden">
+Email Address
+</label>
+
 <input
+id="contactEmail"
+name="email"
 type="email"
 class="form-control"
-placeholder="Email Address">
+placeholder="Email Address"
+autocomplete="email"
+maxlength="150"
+required>
 
 </div>
 
 </div>
 
 <div class="mb-4">
+
+<label for="contactCompany" class="visually-hidden">
+Company
+</label>
 
 <input
+id="contactCompany"
+name="company"
 type="text"
 class="form-control"
-placeholder="Company">
+placeholder="Company"
+autocomplete="organization"
+maxlength="150">
 
 </div>
 
 <div class="mb-4">
 
-<select class="form-select">
+<label for="contactService" class="visually-hidden">
+Select Service
+</label>
 
-<option>Select Service</option>
+<select
+id="contactService"
+name="service"
+class="form-select"
+required>
 
-<option>AI Development</option>
+<option value="" selected disabled>
+Select Service
+</option>
 
-<option>ERP Development</option>
-
-<option>CRM Development</option>
-
-<option>AI Automation</option>
-
-<option>Hotel Booking</option>
-
-<option>Mobile Application</option>
-
-<option>SprintIQ</option>
-
+<option value="AI Development">AI Development</option>
+<option value="ERP Development">ERP Development</option>
+<option value="CRM Development">CRM Development</option>
+<option value="AI Automation">AI Automation</option>
+<option value="Hotel Booking">Hotel Booking</option>
+<option value="Mobile Application">Mobile Application</option>
+<option value="SprintIQ">SprintIQ</option>
+                            <option value="other-services">
+                                Other Services
+                            </option>
 </select>
 
+                        <div
+                            id="aiDraftNotice"
+                            class="ai-draft-notice"
+                            role="status"
+                            aria-live="polite"
+                            hidden
+                        >
+                            <div class="ai-draft-notice__icon" aria-hidden="true">
+                                ✨
+                            </div>
+
+                            <div class="ai-draft-notice__content">
+                                <strong>
+                                    AI Smart Assistant
+                                </strong>
+
+                                <span>
+                                    A professional enquiry draft has been
+                                    prepared based on your selected service.
+                                    You can edit it before sending.
+                                </span>
+                            </div>
+                        </div>
+
+
+                        <div class="ai-draft-actions">
+                            <button
+                                type="button"
+                                id="generateAiDraftButton"
+                                class="ai-draft-button"
+                                aria-controls="message"
+                            >
+                                <span aria-hidden="true">✨</span>
+
+                                <span>
+                                    Generate AI Draft
+                                </span>
+                            </button>
+
+                            <small
+                                id="aiDraftHelp"
+                                class="ai-draft-help"
+                            >
+                                Select a service to create an editable
+                                professional enquiry.
+                            </small>
+                        </div>
+
+
 </div>
 
 <div class="mb-4">
 
+<label for="contactMessage" class="visually-hidden">
+Describe your project
+</label>
+
 <textarea
+id="contactMessage"
+name="message"
 rows="6"
 class="form-control"
-placeholder="Describe your project..."></textarea>
+placeholder="Describe your project..."
+maxlength="3000"
+required></textarea>
 
 </div>
 
-<button class="btn btn-primary btn-lg w-100">
+<div
+class="d-none"
+aria-hidden="true">
 
+<label for="contactWebsite">
+Website
+</label>
+
+<input
+id="contactWebsite"
+name="website"
+type="text"
+tabindex="-1"
+autocomplete="off">
+
+</div>
+
+<button
+id="contactSubmitButton"
+type="submit"
+class="btn btn-primary btn-lg w-100">
+
+<span class="contact-submit-label">
 Send Enquiry
+</span>
 
-</a>
+</button>
 
 </form>
 

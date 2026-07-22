@@ -870,48 +870,152 @@ FORM INTERACTION
 
 function initContactForm(){
 
-    const form=document.querySelector(
-        ".contact-form form"
+    const form=document.getElementById(
+        "contactForm"
     );
 
     if(!form) return;
 
-    form.addEventListener("submit",(event)=>{
+    const button=document.getElementById(
+        "contactSubmitButton"
+    );
+
+    const status=document.getElementById(
+        "contactFormStatus"
+    );
+
+    if(!button || !status) return;
+
+    const originalButtonHTML=button.innerHTML;
+
+    function showStatus(message,type){
+
+        status.textContent=message;
+
+        status.classList.remove(
+            "d-none",
+            "alert-success",
+            "alert-danger"
+        );
+
+        status.classList.add(
+            type==="success"
+                ? "alert-success"
+                : "alert-danger"
+        );
+
+    }
+
+    function clearStatus(){
+
+        status.textContent="";
+
+        status.classList.add("d-none");
+
+        status.classList.remove(
+            "alert-success",
+            "alert-danger"
+        );
+
+    }
+
+    function setLoading(isLoading){
+
+        button.disabled=isLoading;
+
+        if(isLoading){
+
+            button.innerHTML=
+                '<i class="fa-solid fa-spinner fa-spin me-2"></i>Sending...';
+
+            return;
+
+        }
+
+        button.innerHTML=originalButtonHTML;
+
+    }
+
+    form.addEventListener("submit",async(event)=>{
 
         event.preventDefault();
 
-        const button=form.querySelector(
-            'button[type="submit"],button'
-        );
+        clearStatus();
 
-        if(!button) return;
+        if(!form.checkValidity()){
 
-        const originalHTML=button.innerHTML;
+            form.reportValidity();
 
-        button.disabled=true;
+            return;
 
-        button.innerHTML=
-            '<i class="fa-solid fa-spinner fa-spin me-2"></i>Sending...';
+        }
 
-        setTimeout(()=>{
+        setLoading(true);
 
-            button.innerHTML=
-                '<i class="fa-solid fa-circle-check me-2"></i>Enquiry Ready';
+        try{
 
-            setTimeout(()=>{
+            const response=await fetch(
+                form.action,
+                {
+                    method:"POST",
+                    body:new FormData(form),
+                    headers:{
+                        "Accept":"application/json"
+                    }
+                }
+            );
 
-                button.disabled=false;
+            let result={};
 
-                button.innerHTML=originalHTML;
+            try{
 
-            },1800);
+                result=await response.json();
 
-        },900);
+            }catch(error){
+
+                result={};
+
+            }
+
+            if(
+                !response.ok ||
+                result.success!==true
+            ){
+
+                throw new Error(
+                    result.message ||
+                    "Unable to send your enquiry. Please try again."
+                );
+
+            }
+
+            showStatus(
+                result.message ||
+                "Thank you. Your enquiry has been sent successfully.",
+                "success"
+            );
+
+            showContactSuccessPopup();
+
+        form.reset();
+
+        }catch(error){
+
+            showStatus(
+                error.message ||
+                "Unable to send your enquiry. Please try again.",
+                "error"
+            );
+
+        }finally{
+
+            setLoading(false);
+
+        }
 
     });
 
 }
-
 initContactForm();
 
 /* ===========================================================
@@ -3411,3 +3515,1237 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /* END ADS AI V15 - FOOTER GLASS CARDS AI IFRAME */
+
+/* PATCH-006 PART-2: AI SMART CONTACT ASSISTANT START */
+
+function initAiSmartContactAssistant(){
+
+    const form =
+        document.getElementById("contactForm");
+
+    if(!form){
+        return;
+    }
+
+    const serviceSelect =
+        form.querySelector(
+            '[name="service"]'
+        );
+
+    const messageField =
+        form.querySelector(
+            '[name="message"]'
+        );
+
+    const aiDraftNotice =
+        document.getElementById(
+            "aiDraftNotice"
+        );
+
+    const generateAiDraftButton =
+        document.getElementById(
+            "generateAiDraftButton"
+        );
+
+    const aiDraftHelp =
+        document.getElementById(
+            "aiDraftHelp"
+        );
+
+    if(
+        !serviceSelect ||
+        !messageField
+    ){
+        return;
+    }
+
+    const serviceDrafts = {
+
+        "ai-development": `Hello ADS AI Team,
+
+We are interested in developing an AI-powered solution tailored to our business requirements.
+
+We would like to explore:
+
+• Custom AI Applications
+• Generative AI Solutions
+• AI Chatbots and Assistants
+• Intelligent Data Processing
+• AI Integration with Existing Systems
+• Deployment and Ongoing Support
+
+Please contact us to discuss the suitable solution, implementation timeline, and commercial proposal.
+
+Regards,`,
+
+        "erp-development": `Hello ADS AI Team,
+
+We are planning to implement a modern ERP solution to streamline our business operations.
+
+Our key requirements include:
+
+• Inventory Management
+• Purchase and Sales Management
+• GST Billing and Invoicing
+• Customer and Supplier Management
+• Barcode Billing
+• Accounts and Business Reports
+• Multi-Branch Access
+
+Please contact us with a product demonstration, implementation timeline, and commercial proposal.
+
+Regards,`,
+
+        "crm-development": `Hello ADS AI Team,
+
+We are looking for an AI-powered CRM solution to improve our customer management and sales process.
+
+Our key requirements include:
+
+• Lead Management
+• Customer Management
+• Sales Pipeline Tracking
+• Quotation Management
+• Follow-up Reminders
+• WhatsApp Integration
+• AI Reports and Analytics
+• Mobile Accessibility
+
+Please contact us with a product demonstration, implementation timeline, and commercial proposal.
+
+Regards,`,
+
+        "ai-automation": `Hello ADS AI Team,
+
+We are interested in automating our business processes using AI.
+
+We would like to explore:
+
+• Workflow Automation
+• AI Agents
+• AI Chatbots
+• WhatsApp Automation
+• Email Automation
+• Document Processing
+• API and System Integrations
+• Automated Business Reports
+
+Please contact us to discuss the most suitable automation opportunities for our business.
+
+Regards,`,
+
+        "hotel-booking": `Hello ADS AI Team,
+
+We are looking for a modern hotel management and online booking solution for our property.
+
+Our requirements include:
+
+• Online Room Booking
+• Real-Time Room Availability
+• Check-in and Check-out Management
+• Payment Gateway Integration
+• WhatsApp Booking Confirmation
+• Customer Management
+• Billing and Reports
+• Mobile-Friendly Booking Experience
+
+Please contact us with a product demonstration, implementation timeline, and pricing details.
+
+Regards,`,
+
+        "mobile-application": `Hello ADS AI Team,
+
+We are interested in developing a modern mobile application for our business.
+
+We would like to discuss:
+
+• Android and iOS Application Development
+• User-Friendly UI/UX Design
+• API and Backend Integration
+• Login and User Management
+• Push Notifications
+• Payment Gateway Integration
+• Admin Dashboard
+• App Store Deployment
+
+Please contact us with the proposed development approach, timeline, and commercial details.
+
+Regards,`,
+
+        "sprintiq": `Hello ADS AI Team,
+
+We are interested in SprintIQ for improving our project planning and software delivery process.
+
+We would like to understand more about:
+
+• Sprint Planning
+• Backlog Management
+• Capacity Planning
+• Resource Allocation
+• Timeline Management
+• Delivery Risk Tracking
+• Reports and Dashboards
+
+Please contact us to arrange a product demonstration and share the implementation details.
+
+Regards,`,
+
+        "website-development": `Hello ADS AI Team,
+
+We are looking for a modern, responsive, and high-performance website for our business.
+
+Our requirements include:
+
+• Premium UI/UX Design
+• Mobile Responsive Development
+• SEO-Friendly Structure
+• Contact and Enquiry Forms
+• Business Service Pages
+• Performance Optimization
+• Secure Hosting and Deployment
+
+Please contact us with your proposed approach, timeline, and commercial proposal.
+
+Regards,`,
+
+        "cloud-solutions": `Hello ADS AI Team,
+
+We are interested in reliable and secure cloud solutions for our business applications.
+
+We would like to explore:
+
+• Cloud Application Deployment
+• VPS and Server Configuration
+• Database Hosting
+• SSL and Domain Configuration
+• Backup and Disaster Recovery
+• Performance Monitoring
+• Security and Ongoing Maintenance
+
+Please contact us to discuss the suitable cloud architecture and pricing.
+
+Regards,`,
+
+        "api-integrations": `Hello ADS AI Team,
+
+We are looking for API integration services to connect our applications and automate data exchange.
+
+Our requirements may include:
+
+• Third-Party API Integration
+• Payment Gateway Integration
+• WhatsApp API Integration
+• CRM and ERP Integration
+• Secure REST API Development
+• Webhook Integration
+• Testing and Monitoring
+
+Please contact us to discuss our integration requirements, timeline, and commercial proposal.
+
+Regards,`,
+
+        "ui-ux-design": `Hello ADS AI Team,
+
+We are interested in improving the UI and UX of our digital product.
+
+We would like assistance with:
+
+• User Experience Review
+• Modern Interface Design
+• Mobile Responsive Design
+• Dashboard and Form Improvements
+• Design System Creation
+• Interactive Prototypes
+• Usability Enhancements
+
+Please contact us to discuss the design process, timeline, and commercial proposal.
+
+Regards,`,
+
+        "digital-transformation": `Hello ADS AI Team,
+
+We are looking to digitally transform and modernize our business operations.
+
+We would like to explore:
+
+• Business Process Digitization
+• ERP and CRM Solutions
+• AI Automation
+• Mobile and Web Applications
+• Data Analytics and Reporting
+• Cloud Infrastructure
+• System Integration
+
+Please contact us to understand our current processes and recommend a suitable transformation roadmap.
+
+Regards,`,
+
+        "other-services": `Hello ADS AI Team,
+
+We would like to discuss our business requirements and explore suitable technology and AI solutions.
+
+Please contact us to understand our requirements and recommend the most appropriate service, implementation approach, timeline, and commercial proposal.
+
+Regards,`
+    };
+
+    let messageEditedByUser =
+        messageField.value.trim() !== "";
+
+    let internalDraftUpdate =
+        false;
+
+    function normalizeServiceValue(value){
+
+        return String(value || "")
+            .trim()
+            .toLowerCase()
+            .replace(/&/g, "and")
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-+|-+$/g, "");
+    }
+
+    function resolveDraft(){
+
+        const selectedOption =
+            serviceSelect.options[
+                serviceSelect.selectedIndex
+            ];
+
+        const valueKey =
+            normalizeServiceValue(
+                serviceSelect.value
+            );
+
+        const textKey =
+            normalizeServiceValue(
+                selectedOption
+                    ? selectedOption.textContent
+                    : ""
+            );
+
+        const aliases = {
+
+            "artificial-intelligence":
+                "ai-development",
+
+            "artificial-intelligence-development":
+                "ai-development",
+
+            "custom-ai-development":
+                "ai-development",
+
+            "erp":
+                "erp-development",
+
+            "crm":
+                "crm-development",
+
+            "automation":
+                "ai-automation",
+
+            "hotel-solutions":
+                "hotel-booking",
+
+            "hotel-management":
+                "hotel-booking",
+
+            "hotel-management-system":
+                "hotel-booking",
+
+            "mobile-applications":
+                "mobile-application",
+
+            "mobile-app-development":
+                "mobile-application",
+
+            "sprint-iq":
+                "sprintiq",
+
+            "web-development":
+                "website-development",
+
+            "website-design-and-development":
+                "website-development",
+
+            "cloud":
+                "cloud-solutions",
+
+            "api-integration":
+                "api-integrations",
+
+            "ui-ux":
+                "ui-ux-design",
+
+            "other":
+                "other-services"
+        };
+
+        const resolvedValueKey =
+            aliases[valueKey] || valueKey;
+
+        const resolvedTextKey =
+            aliases[textKey] || textKey;
+
+        return (
+            serviceDrafts[resolvedValueKey] ||
+            serviceDrafts[resolvedTextKey] ||
+            ""
+        );
+    }
+
+    function showAiNotice(){
+
+        if(!aiDraftNotice){
+            return;
+        }
+
+        aiDraftNotice.hidden =
+            false;
+
+        aiDraftNotice.classList.add(
+            "is-visible"
+        );
+    }
+
+    function hideAiNotice(){
+
+        if(!aiDraftNotice){
+            return;
+        }
+
+        aiDraftNotice.hidden =
+            true;
+
+        aiDraftNotice.classList.remove(
+            "is-visible"
+        );
+    }
+
+    function applyDraft(){
+
+        const draft =
+            resolveDraft();
+
+        if(!draft){
+            return;
+        }
+
+        internalDraftUpdate =
+            true;
+
+        messageField.value =
+            draft;
+
+        messageField.dispatchEvent(
+            new Event(
+                "change",
+                {
+                    bubbles:true
+                }
+            )
+        );
+
+        internalDraftUpdate =
+            false;
+
+        messageEditedByUser =
+            false;
+
+        showAiNotice();
+    }
+
+    serviceSelect.addEventListener(
+        "change",
+        function(){
+
+            const draft =
+                resolveDraft();
+
+            if(!draft){
+                hideAiNotice();
+                return;
+            }
+
+            const currentMessage =
+                messageField.value.trim();
+
+            if(
+                currentMessage === "" ||
+                !messageEditedByUser
+            ){
+                applyDraft();
+                return;
+            }
+
+            showAiNotice();
+        }
+    );
+
+    messageField.addEventListener(
+        "input",
+        function(){
+
+            if(internalDraftUpdate){
+                return;
+            }
+
+            messageEditedByUser =
+                messageField.value.trim() !== "";
+        }
+    );
+
+    form.addEventListener(
+        "reset",
+        function(){
+
+            window.setTimeout(
+                function(){
+
+                    messageEditedByUser =
+                        false;
+
+                    hideAiNotice();
+
+                },
+                0
+            );
+        }
+    );
+
+
+    /* PATCH-006 PART-4 */
+
+    if(generateAiDraftButton){
+
+        generateAiDraftButton.addEventListener(
+            "click",
+            function(){
+
+                applyDraft();
+
+                messageField.focus();
+
+                if(aiDraftHelp){
+
+                    aiDraftHelp.textContent =
+                        "AI draft regenerated successfully. You can continue editing before sending.";
+
+                }
+
+            }
+        );
+
+    }
+
+    serviceSelect.addEventListener(
+        "change",
+        function(){
+
+            if(!generateAiDraftButton){
+                return;
+            }
+
+            generateAiDraftButton.disabled = false;
+
+            if(aiDraftHelp){
+
+                aiDraftHelp.textContent =
+                    "Click 'Generate AI Draft' anytime to regenerate the enquiry.";
+
+            }
+
+        }
+    );
+
+    if(generateAiDraftButton){
+
+        generateAiDraftButton.disabled = !serviceSelect.value;
+
+    }
+
+    if(aiDraftHelp && !serviceSelect.value){
+
+        aiDraftHelp.textContent =
+            "Select a service to enable AI Draft generation.";
+
+    }
+
+}
+
+if(
+    document.readyState === "loading"
+){
+    document.addEventListener(
+        "DOMContentLoaded",
+        initAiSmartContactAssistant
+    );
+}else{
+    initAiSmartContactAssistant();
+}
+
+/* PATCH-006 PART-2: AI SMART CONTACT ASSISTANT END */
+
+/* PATCH-006 PART-7: AI ASSISTANT DOM PLACEMENT START */
+
+function fixAiContactAssistantPlacement(){
+
+    const form =
+        document.getElementById("contactForm");
+
+    if(!form){
+        return;
+    }
+
+    const messageField =
+        form.querySelector('[name="message"]');
+
+    const aiDraftNotice =
+        document.getElementById("aiDraftNotice");
+
+    const generateButton =
+        document.getElementById("generateAiDraftButton");
+
+    const aiDraftActions =
+        generateButton
+            ? generateButton.closest(".ai-draft-actions")
+            : null;
+
+    if(
+        !messageField ||
+        !aiDraftNotice ||
+        !aiDraftActions
+    ){
+        return;
+    }
+
+    const messageContainer =
+        messageField.closest(
+            ".form-group, .mb-3, .mb-4, .input-group"
+        ) || messageField.parentElement;
+
+    if(!messageContainer){
+        return;
+    }
+
+    const assistantContainer =
+        document.createElement("div");
+
+    assistantContainer.id =
+        "aiContactAssistant";
+
+    assistantContainer.className =
+        "ai-contact-assistant";
+
+    messageContainer.parentNode.insertBefore(
+        assistantContainer,
+        messageContainer
+    );
+
+    assistantContainer.appendChild(
+        aiDraftNotice
+    );
+
+    assistantContainer.appendChild(
+        aiDraftActions
+    );
+}
+
+if(document.readyState === "loading"){
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        fixAiContactAssistantPlacement
+    );
+
+}else{
+
+    fixAiContactAssistantPlacement();
+
+}
+
+/* PATCH-006 PART-7: AI ASSISTANT DOM PLACEMENT END */
+
+/* PATCH-006 PART-10: SIMPLE AI DRAFT UI START */
+
+function initSimpleAiDraftUi(){
+
+    const form =
+        document.getElementById("contactForm");
+
+    if(!form){
+        return;
+    }
+
+    const serviceSelect =
+        form.querySelector('[name="service"]');
+
+    if(!serviceSelect){
+        return;
+    }
+
+    const oldNotice =
+        document.getElementById("aiDraftNotice");
+
+    const oldActions =
+        form.querySelector(".ai-draft-actions");
+
+    const oldAssistant =
+        document.getElementById("aiContactAssistant");
+
+    if(oldNotice){
+        oldNotice.remove();
+    }
+
+    if(oldActions){
+        oldActions.remove();
+    }
+
+    if(
+        oldAssistant &&
+        oldAssistant.children.length === 0
+    ){
+        oldAssistant.remove();
+    }
+
+    let helper =
+        document.getElementById("aiContentHelp");
+
+    if(!helper){
+
+        helper =
+            document.createElement("div");
+
+        helper.id =
+            "aiContentHelp";
+
+        helper.className =
+            "ai-content-help";
+
+        helper.innerHTML =
+            '<span aria-hidden="true">✨</span>' +
+            '<span>Content will be generated by AI based on the selected service.</span>';
+
+        serviceSelect.insertAdjacentElement(
+            "afterend",
+            helper
+        );
+    }
+}
+
+if(document.readyState === "loading"){
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        initSimpleAiDraftUi
+    );
+
+}else{
+
+    initSimpleAiDraftUi();
+
+}
+
+/* PATCH-006 PART-10: SIMPLE AI DRAFT UI END */
+
+
+/* PATCH-007 PART-1: CONTACT SUCCESS POPUP START */
+
+let contactSuccessPopupTimer = null;
+
+function closeContactSuccessPopup(){
+
+    const popup =
+        document.getElementById(
+            "contactSuccessPopup"
+        );
+
+    if(!popup){
+        return;
+    }
+
+    if(contactSuccessPopupTimer){
+
+        window.clearTimeout(
+            contactSuccessPopupTimer
+        );
+
+        contactSuccessPopupTimer =
+            null;
+    }
+
+    popup.classList.remove(
+        "is-visible"
+    );
+
+    popup.setAttribute(
+        "aria-hidden",
+        "true"
+    );
+
+    window.setTimeout(
+        function(){
+
+            popup.remove();
+
+        },
+        260
+    );
+}
+
+function showContactSuccessPopup(){
+
+    const existingPopup =
+        document.getElementById(
+            "contactSuccessPopup"
+        );
+
+    if(existingPopup){
+        existingPopup.remove();
+    }
+
+    if(contactSuccessPopupTimer){
+
+        window.clearTimeout(
+            contactSuccessPopupTimer
+        );
+    }
+
+    const popup =
+        document.createElement("div");
+
+    popup.id =
+        "contactSuccessPopup";
+
+    popup.className =
+        "contact-success-popup";
+
+    popup.setAttribute(
+        "role",
+        "dialog"
+    );
+
+    popup.setAttribute(
+        "aria-modal",
+        "true"
+    );
+
+    popup.setAttribute(
+        "aria-labelledby",
+        "contactSuccessPopupTitle"
+    );
+
+    popup.setAttribute(
+        "aria-describedby",
+        "contactSuccessPopupMessage"
+    );
+
+    popup.setAttribute(
+        "aria-hidden",
+        "true"
+    );
+
+    popup.innerHTML = `
+        <div class="contact-success-popup__backdrop"></div>
+
+        <div class="contact-success-popup__card">
+
+            <button
+                type="button"
+                class="contact-success-popup__close"
+                aria-label="Close confirmation message"
+            >
+                &times;
+            </button>
+
+            <div
+                class="contact-success-popup__icon"
+                aria-hidden="true"
+            >
+                ✓
+            </div>
+
+            <div class="contact-success-popup__content">
+
+                <span class="contact-success-popup__eyebrow">
+                    Enquiry Submitted
+                </span>
+
+                <h3 id="contactSuccessPopupTitle">
+                    Thank You for Reaching Out!
+                </h3>
+
+                <p id="contactSuccessPopupMessage">
+                    Your enquiry has been submitted successfully.
+                    Our team will review your requirements and get
+                    back to you shortly with the right solution.
+                </p>
+
+                <div class="contact-success-popup__promise">
+                    <span aria-hidden="true">✨</span>
+
+                    <span>
+                        We look forward to building something
+                        meaningful together.
+                    </span>
+                </div>
+
+                <div class="contact-success-popup__timer">
+                    This message will close automatically in
+                    <strong id="contactPopupCountdown">10</strong>
+                    seconds.
+                </div>
+
+            </div>
+
+        </div>
+    `;
+
+    document.body.appendChild(
+        popup
+    );
+
+    /* PATCH-007 PART-3: FORCE POPUP CENTER START */
+
+    Object.assign(
+        popup.style,
+        {
+            position:"fixed",
+            inset:"0",
+            width:"100vw",
+            height:"100vh",
+            display:"flex",
+            alignItems:"center",
+            justifyContent:"center",
+            padding:"20px",
+            margin:"0",
+            zIndex:"2147483647",
+            overflow:"auto",
+            boxSizing:"border-box",
+            opacity:"0",
+            visibility:"hidden"
+        }
+    );
+
+    const popupBackdrop =
+        popup.querySelector(
+            ".contact-success-popup__backdrop"
+        );
+
+    const popupCard =
+        popup.querySelector(
+            ".contact-success-popup__card"
+        );
+
+    if(popupBackdrop){
+
+        Object.assign(
+            popupBackdrop.style,
+            {
+                position:"absolute",
+                inset:"0",
+                width:"100%",
+                height:"100%",
+                margin:"0",
+                background:"rgba(2, 6, 23, 0.82)",
+                backdropFilter:"blur(8px)",
+                WebkitBackdropFilter:"blur(8px)",
+                zIndex:"0"
+            }
+        );
+    }
+
+    if(popupCard){
+
+        Object.assign(
+            popupCard.style,
+            {
+                position:"relative",
+                inset:"auto",
+                width:"min(520px, 100%)",
+                maxWidth:"520px",
+                maxHeight:"calc(100vh - 40px)",
+                overflowY:"auto",
+                margin:"auto",
+                padding:"34px 30px 28px",
+                border:"1px solid rgba(129, 140, 248, 0.45)",
+                borderRadius:"24px",
+                background:
+                    "linear-gradient(145deg, #1e293b, #0f172a)",
+                boxShadow:
+                    "0 30px 90px rgba(0,0,0,.60), " +
+                    "0 0 45px rgba(59,130,246,.18)",
+                color:"#ffffff",
+                textAlign:"center",
+                boxSizing:"border-box",
+                zIndex:"1",
+                transform:"translateY(16px) scale(.96)",
+                opacity:"0"
+            }
+        );
+    }
+
+    /* PATCH-007 PART-3: FORCE POPUP CENTER END */
+
+    const closeButton =
+        popup.querySelector(
+            ".contact-success-popup__close"
+        );
+
+    const backdrop =
+        popup.querySelector(
+            ".contact-success-popup__backdrop"
+        );
+
+    const countdownElement =
+        popup.querySelector(
+            "#contactPopupCountdown"
+        );
+
+    let remainingSeconds =
+        10;
+
+    const countdownInterval =
+        window.setInterval(
+            function(){
+
+                remainingSeconds -= 1;
+
+                if(countdownElement){
+
+                    countdownElement.textContent =
+                        String(
+                            Math.max(
+                                remainingSeconds,
+                                0
+                            )
+                        );
+                }
+
+                if(remainingSeconds <= 0){
+
+                    window.clearInterval(
+                        countdownInterval
+                    );
+                }
+
+            },
+            1000
+        );
+
+    function closePopup(){
+
+        window.clearInterval(
+            countdownInterval
+        );
+
+        closeContactSuccessPopup();
+    }
+
+    if(closeButton){
+
+        closeButton.addEventListener(
+            "click",
+            closePopup
+        );
+    }
+
+    if(backdrop){
+
+        backdrop.addEventListener(
+            "click",
+            closePopup
+        );
+    }
+
+    popup.addEventListener(
+        "keydown",
+        function(event){
+
+            if(event.key === "Escape"){
+
+                closePopup();
+            }
+        }
+    );
+
+    window.requestAnimationFrame(
+        function(){
+
+            popup.classList.add(
+                "is-visible"
+            );
+
+            popup.style.opacity =
+                "1";
+
+            popup.style.visibility =
+                "visible";
+
+            if(popupCard){
+
+                popupCard.style.opacity =
+                    "1";
+
+                popupCard.style.transform =
+                    "translateY(0) scale(1)";
+
+                popupCard.style.transition =
+                    "opacity .25s ease, transform .25s ease";
+            }
+
+            popup.setAttribute(
+                "aria-hidden",
+                "false"
+            );
+
+            if(closeButton){
+                closeButton.focus();
+            }
+
+        }
+    );
+
+    contactSuccessPopupTimer =
+        window.setTimeout(
+            closePopup,
+            10000
+        );
+}
+
+/* PATCH-007 PART-1: CONTACT SUCCESS POPUP END */
+
+/* PATCH-007 PART-2: RELIABLE SUCCESS POPUP TRIGGER START */
+
+function initReliableContactSuccessPopupTrigger(){
+
+    const form =
+        document.getElementById("contactForm");
+
+    if(!form){
+        return;
+    }
+
+    let popupShownForCurrentSubmission =
+        false;
+
+    function isSuccessMessage(text){
+
+        const normalizedText =
+            String(text || "")
+                .replace(/\s+/g, " ")
+                .trim()
+                .toLowerCase();
+
+        return (
+            normalizedText.includes(
+                "enquiry has been sent successfully"
+            ) ||
+            normalizedText.includes(
+                "enquiry submitted successfully"
+            ) ||
+            normalizedText.includes(
+                "thank you. your enquiry"
+            )
+        );
+    }
+
+    function detectSuccessfulSubmission(){
+
+        const possibleStatusElements =
+            form.querySelectorAll(
+                [
+                    "#contactFormStatus",
+                    "#formStatus",
+                    ".contact-form-status",
+                    ".alert",
+                    "[role='alert']"
+                ].join(",")
+            );
+
+        for(
+            const statusElement
+            of possibleStatusElements
+        ){
+
+            if(
+                !isSuccessMessage(
+                    statusElement.textContent
+                )
+            ){
+                continue;
+            }
+
+            if(
+                popupShownForCurrentSubmission
+            ){
+                return;
+            }
+
+            popupShownForCurrentSubmission =
+                true;
+
+            statusElement.style.display =
+                "none";
+
+            if(
+                typeof showContactSuccessPopup
+                === "function"
+            ){
+                showContactSuccessPopup();
+            }
+
+            return;
+        }
+    }
+
+    const observer =
+        new MutationObserver(
+            detectSuccessfulSubmission
+        );
+
+    observer.observe(
+        form,
+        {
+            childList:true,
+            subtree:true,
+            characterData:true,
+            attributes:true,
+            attributeFilter:[
+                "class",
+                "hidden",
+                "style"
+            ]
+        }
+    );
+
+    form.addEventListener(
+        "submit",
+        function(){
+
+            popupShownForCurrentSubmission =
+                false;
+
+        }
+    );
+
+    detectSuccessfulSubmission();
+}
+
+if(
+    document.readyState === "loading"
+){
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        initReliableContactSuccessPopupTrigger
+    );
+
+}else{
+
+    initReliableContactSuccessPopupTrigger();
+
+}
+
+/* PATCH-007 PART-2: RELIABLE SUCCESS POPUP TRIGGER END */
+

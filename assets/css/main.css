@@ -1,0 +1,867 @@
+
+/* =========================================================
+   CONTACT FORM TEXT VISIBILITY FIX
+========================================================= */
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea{
+
+    background:#1b2030 !important;
+    color:#ffffff !important;
+
+    border:1px solid rgba(255,255,255,.15);
+
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder{
+
+    color:rgba(255,255,255,.55) !important;
+
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus{
+
+    background:#1b2030 !important;
+    color:#ffffff !important;
+
+    border-color:#4f8cff !important;
+
+    box-shadow:0 0 0 .2rem rgba(79,140,255,.25);
+
+}
+
+.contact-form textarea{
+
+    caret-color:#ffffff;
+
+}
+
+.contact-form input:-webkit-autofill,
+.contact-form input:-webkit-autofill:hover,
+.contact-form input:-webkit-autofill:focus,
+.contact-form textarea:-webkit-autofill,
+.contact-form select:-webkit-autofill{
+
+    -webkit-text-fill-color:#ffffff !important;
+
+    -webkit-box-shadow:0 0 0 1000px #1b2030 inset !important;
+
+    transition:background-color 5000s ease-in-out 0s;
+
+}
+
+/* =========================================================
+   CONTACT FORM — FORCE MILKY WHITE TYPED TEXT
+========================================================= */
+
+#contactForm input,
+#contactForm textarea,
+#contactForm select,
+#contactForm .form-control,
+#contactForm .form-select{
+
+    color:#f8fafc !important;
+    -webkit-text-fill-color:#f8fafc !important;
+
+    opacity:1 !important;
+    text-shadow:none !important;
+
+    background-color:#151a29 !important;
+
+    caret-color:#ffffff !important;
+
+}
+
+/* Focus / typing state */
+
+#contactForm input:focus,
+#contactForm textarea:focus,
+#contactForm select:focus,
+#contactForm .form-control:focus,
+#contactForm .form-select:focus{
+
+    color:#ffffff !important;
+    -webkit-text-fill-color:#ffffff !important;
+
+    opacity:1 !important;
+
+    background-color:#151a29 !important;
+
+    border-color:#4f8cff !important;
+
+    box-shadow:
+        0 0 0 .18rem rgba(79,140,255,.22) !important;
+
+}
+
+/* Active and filled states */
+
+#contactForm input:active,
+#contactForm textarea:active,
+#contactForm select:active{
+
+    color:#ffffff !important;
+    -webkit-text-fill-color:#ffffff !important;
+
+}
+
+/* Placeholder */
+
+#contactForm input::placeholder,
+#contactForm textarea::placeholder{
+
+    color:#aeb8ca !important;
+    -webkit-text-fill-color:#aeb8ca !important;
+
+    opacity:1 !important;
+
+}
+
+/* Select selected text and dropdown options */
+
+#contactForm select,
+#contactForm select option{
+
+    color:#f8fafc !important;
+    background:#151a29 !important;
+
+}
+
+/* Chrome autofill */
+
+#contactForm input:-webkit-autofill,
+#contactForm input:-webkit-autofill:hover,
+#contactForm input:-webkit-autofill:focus,
+#contactForm textarea:-webkit-autofill,
+#contactForm textarea:-webkit-autofill:hover,
+#contactForm textarea:-webkit-autofill:focus,
+#contactForm select:-webkit-autofill{
+
+    -webkit-text-fill-color:#ffffff !important;
+
+    caret-color:#ffffff !important;
+
+    -webkit-box-shadow:
+        0 0 0 1000px #151a29 inset !important;
+
+    box-shadow:
+        0 0 0 1000px #151a29 inset !important;
+
+    opacity:1 !important;
+
+}
+
+/* Firefox */
+
+#contactForm input,
+#contactForm textarea{
+
+    -moz-text-fill-color:#f8fafc;
+
+}
+
+/* PATCH-006 PART-9: AI ASSISTANT READABILITY FIX START */
+
+#contactForm #aiContactAssistant{
+    display:block !important;
+
+    width:100% !important;
+
+    margin:
+        14px 0 16px 0 !important;
+
+    padding:0 !important;
+}
+
+/* AI information card */
+
+#contactForm #aiContactAssistant .ai-draft-notice{
+    position:relative !important;
+
+    display:flex !important;
+    align-items:center !important;
+    gap:12px !important;
+
+    width:100% !important;
+
+    margin:
+        0 0 10px 0 !important;
+
+    padding:
+        12px 14px !important;
+
+    border:
+        1px solid rgba(129,140,248,.52) !important;
+
+    border-radius:
+        12px !important;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(30,41,59,.98),
+            rgba(30,58,138,.60)
+        ) !important;
+
+    box-shadow:
+        0 8px 24px rgba(15,23,42,.28) !important;
+
+    opacity:1 !important;
+    visibility:visible !important;
+
+    transform:none !important;
+}
+
+/* Keep hidden until draft exists */
+
+#contactForm #aiContactAssistant .ai-draft-notice[hidden]{
+    display:none !important;
+}
+
+/* Sparkle icon */
+
+#contactForm #aiContactAssistant .ai-draft-notice__icon{
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+
+    flex:
+        0 0 36px !important;
+
+    width:
+        36px !important;
+
+    height:
+        36px !important;
+
+    margin:0 !important;
+
+    border-radius:
+        10px !important;
+
+    background:
+        linear-gradient(
+            135deg,
+            #9333ea,
+            #2563eb
+        ) !important;
+
+    color:#ffffff !important;
+    -webkit-text-fill-color:#ffffff !important;
+
+    font-size:
+        17px !important;
+
+    line-height:1 !important;
+
+    box-shadow:
+        0 6px 18px rgba(99,102,241,.35) !important;
+}
+
+/* Text container */
+
+#contactForm #aiContactAssistant .ai-draft-notice__content{
+    display:flex !important;
+    flex-direction:column !important;
+    gap:3px !important;
+
+    flex:1 1 auto !important;
+
+    min-width:0 !important;
+
+    margin:0 !important;
+    padding:0 !important;
+}
+
+/* Heading */
+
+#contactForm #aiContactAssistant .ai-draft-notice__content strong{
+    display:block !important;
+
+    margin:0 !important;
+
+    color:#ffffff !important;
+    -webkit-text-fill-color:#ffffff !important;
+
+    font-size:
+        13px !important;
+
+    font-weight:
+        700 !important;
+
+    line-height:
+        1.35 !important;
+
+    opacity:1 !important;
+}
+
+/* Description */
+
+#contactForm #aiContactAssistant .ai-draft-notice__content span{
+    display:block !important;
+
+    margin:0 !important;
+
+    color:#dbeafe !important;
+    -webkit-text-fill-color:#dbeafe !important;
+
+    font-size:
+        11px !important;
+
+    font-weight:
+        500 !important;
+
+    line-height:
+        1.45 !important;
+
+    opacity:1 !important;
+}
+
+/* Button section */
+
+#contactForm #aiContactAssistant .ai-draft-actions{
+    display:grid !important;
+
+    grid-template-columns:
+        1fr !important;
+
+    gap:
+        7px !important;
+
+    width:
+        100% !important;
+
+    margin:0 !important;
+    padding:0 !important;
+}
+
+/* Generate button */
+
+#contactForm #aiContactAssistant #generateAiDraftButton{
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    gap:8px !important;
+
+    width:100% !important;
+    min-height:42px !important;
+
+    margin:0 !important;
+
+    padding:
+        10px 16px !important;
+
+    border:
+        1px solid rgba(147,197,253,.58) !important;
+
+    border-radius:
+        10px !important;
+
+    background:
+        linear-gradient(
+            100deg,
+            #7c3aed,
+            #2563eb
+        ) !important;
+
+    color:#ffffff !important;
+    -webkit-text-fill-color:#ffffff !important;
+
+    font-family:inherit !important;
+
+    font-size:
+        12px !important;
+
+    font-weight:
+        700 !important;
+
+    line-height:
+        1.2 !important;
+
+    opacity:1 !important;
+
+    box-shadow:
+        0 8px 20px rgba(37,99,235,.24) !important;
+
+    cursor:pointer !important;
+}
+
+#contactForm #aiContactAssistant #generateAiDraftButton:hover:not(:disabled){
+    transform:
+        translateY(-1px) !important;
+
+    background:
+        linear-gradient(
+            100deg,
+            #8b5cf6,
+            #3b82f6
+        ) !important;
+
+    box-shadow:
+        0 11px 24px rgba(37,99,235,.34) !important;
+}
+
+#contactForm #aiContactAssistant #generateAiDraftButton span{
+    color:inherit !important;
+    -webkit-text-fill-color:inherit !important;
+
+    opacity:1 !important;
+}
+
+/* Help text */
+
+#contactForm #aiContactAssistant #aiDraftHelp{
+    display:block !important;
+
+    width:100% !important;
+
+    margin:0 !important;
+
+    padding:
+        0 4px !important;
+
+    color:#e2e8f0 !important;
+    -webkit-text-fill-color:#e2e8f0 !important;
+
+    font-size:
+        10px !important;
+
+    font-weight:
+        500 !important;
+
+    line-height:
+        1.45 !important;
+
+    text-align:left !important;
+
+    opacity:1 !important;
+}
+
+/* Disabled state */
+
+#contactForm #aiContactAssistant #generateAiDraftButton:disabled{
+    border-color:
+        rgba(148,163,184,.25) !important;
+
+    background:
+        #334155 !important;
+
+    color:#94a3b8 !important;
+    -webkit-text-fill-color:#94a3b8 !important;
+
+    box-shadow:none !important;
+
+    cursor:not-allowed !important;
+}
+
+/* Message field spacing */
+
+#contactForm textarea[name="message"]{
+    margin-top:0 !important;
+}
+
+/* Mobile */
+
+@media (max-width:575.98px){
+
+    #contactForm #aiContactAssistant{
+        margin:
+            12px 0 14px 0 !important;
+    }
+
+    #contactForm #aiContactAssistant .ai-draft-notice{
+        align-items:flex-start !important;
+
+        padding:
+            11px 12px !important;
+    }
+
+    #contactForm #aiContactAssistant .ai-draft-notice__icon{
+        flex-basis:
+            32px !important;
+
+        width:
+            32px !important;
+
+        height:
+            32px !important;
+
+        font-size:
+            15px !important;
+    }
+
+    #contactForm #aiContactAssistant #aiDraftHelp{
+        text-align:center !important;
+    }
+
+}
+
+/* PATCH-006 PART-9: AI ASSISTANT READABILITY FIX END */
+
+/* PATCH-006 PART-10: SIMPLE AI DRAFT UI START */
+
+#contactForm .ai-content-help{
+    display:flex !important;
+    align-items:center !important;
+    gap:7px !important;
+
+    width:100% !important;
+
+    margin:8px 0 14px 0 !important;
+    padding:0 3px !important;
+
+    color:#cbd5e1 !important;
+    -webkit-text-fill-color:#cbd5e1 !important;
+
+    font-size:11px !important;
+    font-weight:500 !important;
+    line-height:1.5 !important;
+
+    opacity:1 !important;
+}
+
+#contactForm .ai-content-help span{
+    color:inherit !important;
+    -webkit-text-fill-color:inherit !important;
+
+    opacity:1 !important;
+}
+
+#contactForm .ai-content-help span:first-child{
+    flex:0 0 auto !important;
+
+    color:#fbbf24 !important;
+    -webkit-text-fill-color:#fbbf24 !important;
+
+    font-size:13px !important;
+}
+
+#contactForm #aiDraftNotice,
+#contactForm .ai-draft-actions,
+#contactForm #aiContactAssistant{
+    display:none !important;
+}
+
+#contactForm textarea[name="message"]{
+    margin-top:0 !important;
+}
+
+@media (max-width:575.98px){
+
+    #contactForm .ai-content-help{
+        align-items:flex-start !important;
+
+        margin:
+            7px 0 12px 0 !important;
+
+        font-size:
+            10px !important;
+    }
+
+}
+
+/* PATCH-006 PART-10: SIMPLE AI DRAFT UI END */
+
+
+/* PATCH-007 PART-1: CONTACT SUCCESS POPUP UI START */
+
+.contact-success-popup{
+    position:fixed;
+    inset:0;
+
+    z-index:99999;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:22px;
+
+    opacity:0;
+    visibility:hidden;
+
+    transition:
+        opacity .25s ease,
+        visibility .25s ease;
+}
+
+.contact-success-popup.is-visible{
+    opacity:1;
+    visibility:visible;
+}
+
+.contact-success-popup__backdrop{
+    position:absolute;
+    inset:0;
+
+    background:
+        rgba(2,6,23,.78);
+
+    backdrop-filter:
+        blur(8px);
+
+    -webkit-backdrop-filter:
+        blur(8px);
+}
+
+.contact-success-popup__card{
+    position:relative;
+    z-index:1;
+
+    width:min(100%, 520px);
+
+    padding:
+        34px 32px 30px;
+
+    border:
+        1px solid rgba(129,140,248,.38);
+
+    border-radius:24px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(30,41,59,.98),
+            rgba(15,23,42,.99)
+        );
+
+    box-shadow:
+        0 28px 80px rgba(0,0,0,.50),
+        0 0 45px rgba(59,130,246,.15);
+
+    color:#ffffff;
+
+    text-align:center;
+
+    transform:
+        translateY(18px)
+        scale(.96);
+
+    transition:
+        transform .28s ease;
+}
+
+.contact-success-popup.is-visible
+.contact-success-popup__card{
+    transform:
+        translateY(0)
+        scale(1);
+}
+
+.contact-success-popup__close{
+    position:absolute;
+    top:14px;
+    right:14px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    width:38px;
+    height:38px;
+
+    padding:0;
+
+    border:
+        1px solid rgba(148,163,184,.26);
+
+    border-radius:50%;
+
+    background:
+        rgba(15,23,42,.65);
+
+    color:#cbd5e1;
+    -webkit-text-fill-color:#cbd5e1;
+
+    font-family:inherit;
+    font-size:27px;
+    font-weight:300;
+    line-height:1;
+
+    cursor:pointer;
+
+    transition:
+        background .2s ease,
+        color .2s ease,
+        transform .2s ease;
+}
+
+.contact-success-popup__close:hover{
+    background:
+        rgba(239,68,68,.18);
+
+    color:#ffffff;
+    -webkit-text-fill-color:#ffffff;
+
+    transform:
+        rotate(6deg);
+}
+
+.contact-success-popup__close:focus-visible{
+    outline:
+        3px solid rgba(96,165,250,.34);
+
+    outline-offset:3px;
+}
+
+.contact-success-popup__icon{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    width:72px;
+    height:72px;
+
+    margin:
+        0 auto 20px;
+
+    border:
+        1px solid rgba(52,211,153,.48);
+
+    border-radius:50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #10b981,
+            #22c55e
+        );
+
+    color:#ffffff;
+    -webkit-text-fill-color:#ffffff;
+
+    font-size:34px;
+    font-weight:800;
+
+    box-shadow:
+        0 16px 34px rgba(16,185,129,.28);
+}
+
+.contact-success-popup__content{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.contact-success-popup__eyebrow{
+    display:inline-flex;
+
+    margin-bottom:8px;
+
+    color:#93c5fd;
+    -webkit-text-fill-color:#93c5fd;
+
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:.15em;
+
+    text-transform:uppercase;
+}
+
+.contact-success-popup__content h3{
+    margin:
+        0 0 12px;
+
+    color:#ffffff;
+    -webkit-text-fill-color:#ffffff;
+
+    font-size:
+        clamp(23px, 4vw, 31px);
+
+    font-weight:800;
+    line-height:1.2;
+}
+
+.contact-success-popup__content p{
+    margin:
+        0 auto 18px;
+
+    max-width:430px;
+
+    color:#cbd5e1;
+    -webkit-text-fill-color:#cbd5e1;
+
+    font-size:14px;
+    font-weight:500;
+    line-height:1.7;
+}
+
+.contact-success-popup__promise{
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    gap:8px;
+
+    width:100%;
+
+    margin-bottom:18px;
+    padding:12px 14px;
+
+    border:
+        1px solid rgba(129,140,248,.24);
+
+    border-radius:13px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(124,58,237,.13),
+            rgba(37,99,235,.12)
+        );
+
+    color:#dbeafe;
+    -webkit-text-fill-color:#dbeafe;
+
+    font-size:12px;
+    font-weight:600;
+    line-height:1.55;
+}
+
+.contact-success-popup__timer{
+    color:#94a3b8;
+    -webkit-text-fill-color:#94a3b8;
+
+    font-size:11px;
+    font-weight:500;
+    line-height:1.5;
+}
+
+.contact-success-popup__timer strong{
+    color:#ffffff;
+    -webkit-text-fill-color:#ffffff;
+}
+
+@media (max-width:575.98px){
+
+    .contact-success-popup{
+        padding:16px;
+    }
+
+    .contact-success-popup__card{
+        padding:
+            30px 20px 25px;
+
+        border-radius:20px;
+    }
+
+    .contact-success-popup__icon{
+        width:62px;
+        height:62px;
+
+        margin-bottom:16px;
+
+        font-size:29px;
+    }
+
+    .contact-success-popup__content p{
+        font-size:13px;
+    }
+
+}
+
+/* PATCH-007 PART-1: CONTACT SUCCESS POPUP UI END */
+
