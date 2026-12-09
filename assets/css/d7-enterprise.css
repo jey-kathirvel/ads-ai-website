@@ -97,3 +97,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 @media(prefers-reduced-motion: reduce) {
  *,*::before,*::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Do not present unverified social profiles as live links. */
+.social-links a[aria-label*="pending"] { display: none !important; }
