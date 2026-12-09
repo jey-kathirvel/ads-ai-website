@@ -35,11 +35,11 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 require_once dirname(__DIR__) . '/vendor/autoload.php';
 
-$configFile = '/etc/ads-ai/contact-smtp.php';
+$configFile = '/etc/d7ai/contact-smtp.php';
 
 if (!is_file($configFile)) {
     error_log(
-        'ADS AI contact form: SMTP configuration file not found.'
+        'D7 AI contact form: SMTP configuration file not found.'
     );
 
     respond(
@@ -53,7 +53,7 @@ $config = require $configFile;
 
 if (!is_array($config)) {
     error_log(
-        'ADS AI contact form: Invalid SMTP configuration.'
+        'D7 AI contact form: Invalid SMTP configuration.'
     );
 
     respond(
@@ -218,7 +218,7 @@ try {
     $mail->isHTML(true);
 
     $mail->Subject = sprintf(
-        'ADS AI Enquiry: %s — %s',
+        'D7 AI Enquiry: %s — %s',
         $service,
         $name
     );
@@ -228,12 +228,12 @@ try {
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>ADS AI Website Enquiry</title>
+<title>D7 AI Website Enquiry</title>
 </head>
 <body style="margin:0;padding:24px;background:#f4f7fb;font-family:Arial,sans-serif;color:#172033;">
 <div style="max-width:680px;margin:0 auto;background:#ffffff;border:1px solid #e3e8f0;border-radius:14px;overflow:hidden;">
 <div style="padding:22px 28px;background:#111827;color:#ffffff;">
-<h2 style="margin:0;font-size:22px;">New ADS AI Website Enquiry</h2>
+<h2 style="margin:0;font-size:22px;">New D7 AI Website Enquiry</h2>
 </div>
 <div style="padding:28px;">
 <table style="width:100%;border-collapse:collapse;">
@@ -267,7 +267,7 @@ try {
 HTML;
 
     $mail->AltBody =
-        "New ADS AI Website Enquiry\n\n" .
+        "New D7 AI Website Enquiry\n\n" .
         "Name: {$name}\n" .
         "Email: {$email}\n" .
         "Company: " . ($company !== '' ? $company : 'Not provided') . "\n" .
@@ -285,7 +285,7 @@ HTML;
     );
 } catch (Exception $exception) {
     error_log(
-        'ADS AI contact email failed: ' . $mail->ErrorInfo
+        'D7 AI contact email failed: ' . $mail->ErrorInfo
     );
 
     respond(
