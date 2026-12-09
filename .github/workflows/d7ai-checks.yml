@@ -1,0 +1,28 @@
+name: D7 AI website checks
+on:
+  push:
+    branches: [feature/d7ai-enterprise-light]
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'api/**'
+      - 'assets/css/**'
+      - 'assets/js/**'
+      - 'scripts/**'
+      - '.github/workflows/d7ai-checks.yml'
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check JavaScript syntax
+        run: node --check assets/js/app.js
+      - name: Validate D7 content and CSS
+        run: node scripts/check-d7ai.mjs
+      - name: Validate PHP syntax
+        run: php -l api/contact.php
